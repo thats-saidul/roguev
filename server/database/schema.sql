@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS product_variants (
   sku VARCHAR(60) NOT NULL UNIQUE,
   size VARCHAR(20) NOT NULL,
   color VARCHAR(50) NOT NULL,
-  price DECIMAL(10,2) NULL,                 -- NULL হলে product-এর base_price ব্যবহার হবে
+  price DECIMAL(10,2) NULL,                 -- NULL means use product base_price
   stock INT NOT NULL DEFAULT 0,
   low_stock_threshold INT NOT NULL DEFAULT 5,
   is_active TINYINT(1) NOT NULL DEFAULT 1,
@@ -64,7 +64,7 @@ CREATE TABLE IF NOT EXISTS orders (
   discount DECIMAL(10,2) NOT NULL DEFAULT 0,
   total DECIMAL(10,2) NOT NULL DEFAULT 0,
   paid_amount DECIMAL(10,2) NOT NULL DEFAULT 0,
-  due_amount DECIMAL(10,2) NOT NULL DEFAULT 0,       -- courier COD হিসেবে যা তুলবে
+  due_amount DECIMAL(10,2) NOT NULL DEFAULT 0,       -- amount courier collects (COD)
   payment_method ENUM('cod','bkash','nagad','bank','cash') NOT NULL DEFAULT 'cod',
   payment_status ENUM('unpaid','partial','paid') NOT NULL DEFAULT 'unpaid',
   courier_name VARCHAR(50) NULL,
@@ -118,7 +118,7 @@ CREATE TABLE IF NOT EXISTS stock_movements (
   variant_id INT UNSIGNED NOT NULL,
   order_id INT UNSIGNED NULL,
   type ENUM('initial','restock','adjustment','order_confirmed','order_cancelled','order_returned') NOT NULL,
-  quantity INT NOT NULL,                    -- কমলে negative, বাড়লে positive
+  quantity INT NOT NULL,                    --  negative = stock out, positive = stock in
   note VARCHAR(300) NULL,
   created_by INT UNSIGNED NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
