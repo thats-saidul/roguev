@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --watch local.js",
+    "dev": "node --watch-path=./src --watch-path=./local.js local.js",
     "start": "node local.js",
     "db:setup": "node scripts/setup-db.js",
     "db:seed": "node scripts/seed.js",
