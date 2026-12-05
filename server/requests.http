@@ -50,3 +50,110 @@ Authorization: Bearer {{adminLogin.response.body.token}}
 
 ### Test 5b: Me without token (expect 401)
 GET {{baseUrl}}/auth/me
+### ================= STEP 5: PRODUCTS =================
+
+### Public: product list
+# @name productList
+GET {{baseUrl}}/products
+
+### Public: search products
+GET {{baseUrl}}/products?search=hoodie
+
+### Public: categories
+GET {{baseUrl}}/products/categories
+
+### Public: one product by slug (uses first product from the list above)
+GET {{baseUrl}}/products/{{productList.response.body.$.products[0].slug}}
+
+### Public: wrong slug (expect 404)
+GET {{baseUrl}}/products/does-not-exist
+
+### Admin: all products
+GET {{baseUrl}}/admin/products
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Admin: one product with all variants
+GET {{baseUrl}}/admin/products/1
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Admin: create product with variants (expect 201)
+# @name createProduct
+POST {{baseUrl}}/admin/products
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "name": "Rogue Denim Jacket",
+  "category": "Jacket",
+  "basePrice": 2450,
+  "description": "Heavy denim, oversized fit.",
+  "imageUrl": "https://placehold.co/600x750/111111/FFFFFF?text=Denim+Jacket",
+  "variants": [
+    { "size": "M", "color": "Blue", "stock": 6 },
+    { "size": "L", "color": "Blue", "stock": 4, "price": 2550 }
+  ]
+}
+
+### Admin: update the new product
+PUT {{baseUrl}}/admin/products/{{createProduct.response.body.product.id}}
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "name": "Rogue Denim Jacket",
+  "category": "Jacket",
+  "basePrice": 2390,
+  "description": "Heavy denim, oversized fit. Now on sale.",
+  "imageUrl": "https://placehold.co/600x750/111111/FFFFFF?text=Denim+Jacket",
+  "isActive": true
+}
+
+### Admin: add a variant to the new product
+POST {{baseUrl}}/admin/products/{{createProduct.response.body.product.id}}/variants
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "size": "XL", "color": "Black", "stock": 3 }
+
+### Admin: search variants
+GET {{baseUrl}}/admin/variants?search=tee
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Admin: restock variant 1 by +5
+POST {{baseUrl}}/admin/variants/1/stock
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "change": 5, "type": "restock", "note": "New shipment" }
+
+### Admin: remove 2 from variant 1 (damaged)
+POST {{baseUrl}}/admin/variants/1/stock
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "change": -2, "type": "adjustment", "note": "Damaged items" }
+
+### Admin: remove too much (expect 400)
+POST {{baseUrl}}/admin/variants/1/stock
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "change": -999, "type": "adjustment" }
+
+### Admin: stock history of variant 1
+GET {{baseUrl}}/admin/variants/1/movements
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Security: admin route without token (expect 401)
+GET {{baseUrl}}/admin/products
+
+### Security: customer login
+# @name customerLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "email": "customer@roguev.com", "password": "Customer@123" }
+
+### Security: admin route with customer token (expect 403)
+GET {{baseUrl}}/admin/products
+Authorization: Bearer {{customerLogin.response.body.token}}
