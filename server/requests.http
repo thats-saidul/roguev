@@ -157,3 +157,211 @@ Content-Type: application/json
 ### Security: admin route with customer token (expect 403)
 GET {{baseUrl}}/admin/products
 Authorization: Bearer {{customerLogin.response.body.token}}
+### ================= STEP 6: ORDERS =================
+### Run "Test 1: Admin login" and "Security: customer login" first
+
+### Check stock of product 1 (look at variant id 2 = Black / L)
+GET {{baseUrl}}/admin/products/1
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+
+### ---------- Scenario A: New -> Confirmed -> Cancelled ----------
+
+### A1. Facebook order, NOT confirmed yet (stock should NOT change)
+# @name orderA
+POST {{baseUrl}}/admin/orders
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "source": "facebook",
+  "customerName": "Karim Ahmed",
+  "customerPhone": "01912345678",
+  "shippingAddress": "House 12, Road 5, Mirpur 10, Dhaka",
+  "items": [{ "variantId": 2, "quantity": 2 }],
+  "deliveryCharge": 70,
+  "discount": 0,
+  "paidAmount": 0,
+  "confirmNow": false
+}
+
+### A2. Confirm (stock of variant 2 goes DOWN by 2)
+PATCH {{baseUrl}}/admin/orders/{{orderA.response.body.order.id}}/status
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "status": "confirmed", "note": "Confirmed by phone" }
+
+### A3. Cancel (stock of variant 2 comes BACK by 2)
+PATCH {{baseUrl}}/admin/orders/{{orderA.response.body.order.id}}/status
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "status": "cancelled", "note": "Customer changed mind" }
+
+
+### ---------- Scenario B: Confirmed -> Shipped -> Returned (parcel arrives later) ----------
+
+### B1. Instagram order, confirmed immediately (stock DOWN by 1)
+# @name orderB
+POST {{baseUrl}}/admin/orders
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "source": "instagram",
+  "customerName": "Nusrat Jahan",
+  "customerPhone": "01612345678",
+  "shippingAddress": "Flat 3B, Agrabad, Chattogram",
+  "items": [{ "variantId": 2, "quantity": 1 }],
+  "deliveryCharge": 130,
+  "confirmNow": true
+}
+
+### B2. Ship without courier (expect 400)
+PATCH {{baseUrl}}/admin/orders/{{orderB.response.body.order.id}}/status
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "status": "shipped" }
+
+### B3. Save courier and tracking
+PATCH {{baseUrl}}/admin/orders/{{orderB.response.body.order.id}}/shipping
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "courierName": "Steadfast", "trackingId": "SF123456789" }
+
+### B4. Ship (works now)
+PATCH {{baseUrl}}/admin/orders/{{orderB.response.body.order.id}}/status
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "status": "shipped" }
+
+### B5. Returned, parcel NOT back yet (stock does NOT change)
+PATCH {{baseUrl}}/admin/orders/{{orderB.response.body.order.id}}/status
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "status": "returned", "returnReceived": false, "note": "Customer refused" }
+
+### B6. Parcel arrived at shop (stock comes BACK by 1)
+PATCH {{baseUrl}}/admin/orders/{{orderB.response.body.order.id}}/return-received
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+
+### ---------- Scenario C: Advance payment -> Delivered ----------
+
+### C1. Phone order with 200 taka advance, confirmed
+# @name orderC
+POST {{baseUrl}}/admin/orders
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "source": "phone",
+  "customerName": "Rahim Uddin",
+  "customerPhone": "01512345678",
+  "shippingAddress": "Shop 7, Zindabazar, Sylhet",
+  "items": [{ "variantId": 6, "quantity": 1 }],
+  "deliveryCharge": 130,
+  "discount": 50,
+  "paidAmount": 200,
+  "paymentMethod": "bkash",
+  "confirmNow": true
+}
+
+### C2. Change payment (delivery 120, discount 100, advance 300)
+PATCH {{baseUrl}}/admin/orders/{{orderC.response.body.order.id}}/payment
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "deliveryCharge": 120, "discount": 100, "paidAmount": 300 }
+
+### C3. Ship with courier in the same request
+PATCH {{baseUrl}}/admin/orders/{{orderC.response.body.order.id}}/status
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "status": "shipped", "courierName": "Pathao", "trackingId": "PT987654" }
+
+### C4. Delivered (due becomes 0, payment becomes paid)
+PATCH {{baseUrl}}/admin/orders/{{orderC.response.body.order.id}}/status
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "status": "delivered" }
+
+### C5. Delivered -> Confirmed (expect 400, not allowed)
+PATCH {{baseUrl}}/admin/orders/{{orderC.response.body.order.id}}/status
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "status": "confirmed" }
+
+### C6. Full order detail (items, history, customer stats)
+GET {{baseUrl}}/admin/orders/{{orderC.response.body.order.id}}
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+
+### ---------- Errors ----------
+
+### Not enough stock (variant 11 has only 1, expect 400)
+POST {{baseUrl}}/admin/orders
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "source": "facebook",
+  "customerName": "Test Buyer",
+  "customerPhone": "01312345678",
+  "shippingAddress": "Somewhere in Dhaka, Bangladesh",
+  "items": [{ "variantId": 11, "quantity": 5 }],
+  "deliveryCharge": 70
+}
+
+
+### ---------- Customer (website) ----------
+
+### W1. Customer checkout
+# @name webOrder
+POST {{baseUrl}}/orders
+Authorization: Bearer {{customerLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "items": [{ "variantId": 9, "quantity": 1 }, { "variantId": 4, "quantity": 2 }],
+  "shippingName": "Demo Customer",
+  "shippingPhone": "01700000000",
+  "shippingAddress": "House 1, Road 2, Dhanmondi, Dhaka",
+  "deliveryZone": "inside_dhaka",
+  "note": "Please call before delivery"
+}
+
+### W2. Customer: my orders
+GET {{baseUrl}}/orders
+Authorization: Bearer {{customerLogin.response.body.token}}
+
+### W3. Customer cancels own new order
+PATCH {{baseUrl}}/orders/{{webOrder.response.body.order.id}}/cancel
+Authorization: Bearer {{customerLogin.response.body.token}}
+
+### W4. Cancel again (expect 400, already cancelled)
+PATCH {{baseUrl}}/orders/{{webOrder.response.body.order.id}}/cancel
+Authorization: Bearer {{customerLogin.response.body.token}}
+
+
+### ---------- Admin list ----------
+
+### All orders
+GET {{baseUrl}}/admin/orders
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Filter: only cancelled
+GET {{baseUrl}}/admin/orders?status=cancelled
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Search by phone
+GET {{baseUrl}}/admin/orders?search=01912345678
+Authorization: Bearer {{adminLogin.response.body.token}}
