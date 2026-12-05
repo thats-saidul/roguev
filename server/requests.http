@@ -365,3 +365,41 @@ Authorization: Bearer {{adminLogin.response.body.token}}
 ### Search by phone
 GET {{baseUrl}}/admin/orders?search=01912345678
 Authorization: Bearer {{adminLogin.response.body.token}}
+### ================= STEP 7: CUSTOMERS, DASHBOARD, EXPORT =================
+### Run "Test 1: Admin login" first
+
+### Customer list
+GET {{baseUrl}}/admin/customers
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Search customer by phone
+# @name customerSearch
+GET {{baseUrl}}/admin/customers?search=01612345678
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Customer detail with order history (uses the search result above)
+GET {{baseUrl}}/admin/customers/{{customerSearch.response.body.$.customers[0].id}}
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Customer not found (expect 404)
+GET {{baseUrl}}/admin/customers/99999
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Dashboard
+GET {{baseUrl}}/admin/dashboard
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Export all orders (CSV)
+GET {{baseUrl}}/admin/export/orders.csv
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Export only cancelled orders (CSV)
+GET {{baseUrl}}/admin/export/orders.csv?status=cancelled
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Export stock (CSV)
+GET {{baseUrl}}/admin/export/stock.csv
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Export without token (expect 401)
+GET {{baseUrl}}/admin/export/orders.csv
