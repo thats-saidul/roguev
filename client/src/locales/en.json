@@ -1,0 +1,61 @@
+{
+  "language": { "short": "EN" },
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "search": "Search"
+  },
+  "header": {
+    "announcement": "New Winter '26 drop is live - Cash on delivery all over Bangladesh",
+    "tagline": "Wear the rebel in you",
+    "searchPlaceholder": "Search products...",
+    "allCategories": "All categories",
+    "callUs": "Call us now",
+    "account": "Account",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "nav": {
+    "all": "All products",
+    "shop": "Shop",
+    "myOrders": "My orders",
+    "admin": "Admin",
+    "cart": "Cart",
+    "login": "Login",
+    "logout": "Logout"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "cod": "Cash on delivery all over Bangladesh"
+  },
+  "admin": {
+    "label": "admin",
+    "viewStore": "View store",
+    "store": "Store",
+    "loggedInAs": "Logged in as",
+    "nav": {
+      "dashboard": "Dashboard",
+      "orders": "Orders",
+      "newOrder": "New order",
+      "products": "Products",
+      "customers": "Customers"
+    }
+  },
+  "status": {
+    "new": "New",
+    "confirmed": "Confirmed",
+    "shipped": "Shipped",
+    "delivered": "Delivered",
+    "returned": "Returned",
+    "cancelled": "Cancelled"
+  },
+  "notFound": {
+    "text": "This page does not exist.",
+    "back": "Back to shop"
+  },
+  "errors": {
+    "generic": "Something went wrong",
+    "network": "Cannot reach the server. Is it running?"
+  }
+}

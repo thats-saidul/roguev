@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* RogueV brand colors and fonts. Gives classes like bg-ink, text-accent */
+@theme {
+  --color-ink: #111111;
+  --color-accent: #e63946;
+  --font-sans: "Inter", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+}
