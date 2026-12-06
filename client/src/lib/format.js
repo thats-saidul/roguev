@@ -60,3 +60,11 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 export const isNewProduct = (createdAt, days = 14) =>
   Boolean(createdAt) &&
   Date.now() - new Date(createdAt).getTime() < days * DAY_MS;
+
+// "2026-12-06" -> "6 Dec" (or Bangla), used for chart labels
+export const shortDate = (ymd) =>
+  new Date(`${ymd}T00:00:00+06:00`).toLocaleDateString(locale(), {
+    timeZone: "Asia/Dhaka",
+    day: "numeric",
+    month: "short",
+  });

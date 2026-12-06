@@ -3,6 +3,8 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import en from "./locales/en.json";
 import bn from "./locales/bn.json";
+import adminEn from "./locales/admin-en.json";
+import adminBn from "./locales/admin-bn.json";
 
 const LANG_KEY = "roguev_lang";
 
@@ -16,8 +18,8 @@ function savedLanguage() {
 
 i18n.use(initReactI18next).init({
   resources: {
-    en: { translation: en },
-    bn: { translation: bn },
+    en: { translation: { ...en, ...adminEn } },
+    bn: { translation: { ...bn, ...adminBn } },
   },
   lng: savedLanguage(), // first visit: English
   fallbackLng: "en", // if a Bangla key is missing, show English
