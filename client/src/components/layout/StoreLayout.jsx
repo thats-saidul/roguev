@@ -13,9 +13,13 @@ import { useAuth } from "../../context/AuthContext";
 import { useCart } from "../../context/CartContext";
 import { useFetch } from "../../lib/useFetch";
 import { num } from "../../lib/format";
+import { STORE } from "../../lib/config";
 import LanguageSwitcher from "../LanguageSwitcher";
+import FloatingHelp from "../FloatingHelp";
+import Footer from "./Footer";
 
-const STORE_PHONE = import.meta.env.VITE_STORE_PHONE || "";
+const categoryHref = (c) =>
+  c ? `/shop?category=${encodeURIComponent(c)}` : "/shop";
 
 function Logo() {
   return (
@@ -25,7 +29,7 @@ function Logo() {
   );
 }
 
-// Search box with a category dropdown. Sends the user to /?search=...&category=...
+// Search box with a category dropdown. Sends the user to /shop?search=...&category=...
 function SearchBar({ categories, className = "" }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -38,7 +42,7 @@ function SearchBar({ categories, className = "" }) {
     const next = new URLSearchParams();
     if (query.trim()) next.set("search", query.trim());
     if (category) next.set("category", category);
-    navigate(`/?${next}`);
+    navigate(`/shop?${next}`);
   };
 
   return (
@@ -88,8 +92,7 @@ export default function StoreLayout() {
 
   const accountLink = !user ? "/login" : isAdmin ? "/admin" : "/my-orders";
   const activeCategory =
-    location.pathname === "/" ? params.get("category") || "" : null;
-  const categoryHref = (c) => (c ? `/?category=${encodeURIComponent(c)}` : "/");
+    location.pathname === "/shop" ? params.get("category") || "" : null;
   const closeMenu = () => setMenuOpen(false);
 
   return (
@@ -145,16 +148,15 @@ export default function StoreLayout() {
 
           <Logo />
 
-          {/* Full width on mobile (second row), inline on desktop */}
           <SearchBar
             key={location.search}
             categories={categories}
             className="order-last w-full md:order-0 md:w-auto md:max-w-xl md:flex-1"
           />
 
-          {STORE_PHONE && (
+          {STORE.phone && (
             <a
-              href={`tel:${STORE_PHONE}`}
+              href={`tel:${STORE.phone}`}
               className="hidden items-center gap-2 lg:flex"
             >
               <Phone size={22} />
@@ -162,7 +164,7 @@ export default function StoreLayout() {
                 <span className="block text-xs text-gray-500">
                   {t("header.callUs")}
                 </span>
-                <span className="font-semibold">{STORE_PHONE}</span>
+                <span className="font-semibold">{STORE.phone}</span>
               </span>
             </a>
           )}
@@ -252,12 +254,12 @@ export default function StoreLayout() {
                     {t("nav.login")}
                   </Link>
                 )}
-                {STORE_PHONE && (
+                {STORE.phone && (
                   <a
-                    href={`tel:${STORE_PHONE}`}
+                    href={`tel:${STORE.phone}`}
                     className="flex items-center gap-2 px-3 py-2"
                   >
-                    <Phone size={16} /> {STORE_PHONE}
+                    <Phone size={16} /> {STORE.phone}
                   </a>
                 )}
               </div>
@@ -274,17 +276,8 @@ export default function StoreLayout() {
         <Outlet />
       </main>
 
-      <footer className="bg-ink text-gray-400">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xl font-black tracking-tighter text-white">
-            ROGUE<span className="text-accent">V</span>
-          </p>
-          <p>{t("footer.cod")}</p>
-          <p>
-            &copy; {new Date().getFullYear()} RogueV. {t("footer.rights")}
-          </p>
-        </div>
-      </footer>
+      <Footer categories={categories} />
+      <FloatingHelp />
     </div>
   );
 }

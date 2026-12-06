@@ -22,7 +22,7 @@ router.get("/", async (req, res) => {
   }
 
   const [products] = await pool.query(
-    `SELECT p.id, p.name, p.slug, p.category, p.base_price, p.image_url,
+    `SELECT p.id, p.name, p.slug, p.category, p.base_price, p.image_url, p.created_at,
             MIN(COALESCE(v.price, p.base_price)) AS min_price,
             COALESCE(SUM(v.stock), 0) AS total_stock
      FROM products p

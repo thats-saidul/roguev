@@ -6,8 +6,8 @@ import toast from "react-hot-toast";
 import { useAuth } from "../../context/AuthContext";
 import { errorMessage } from "../../lib/api";
 import { Button, Card, Field, Input } from "../../components/ui";
+import { SHOW_DEMO } from "../../lib/config";
 
-const SHOW_DEMO = import.meta.env.VITE_SHOW_DEMO === "true";
 const DEMO_ACCOUNTS = [
   {
     labelKey: "auth.demoCustomer",

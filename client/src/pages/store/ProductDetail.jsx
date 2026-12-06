@@ -67,7 +67,7 @@ export default function ProductDetail() {
   return (
     <div className="space-y-6">
       <Link
-        to="/"
+        to="/shop"
         className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-ink"
       >
         <ArrowLeft size={16} /> {t("product.back")}

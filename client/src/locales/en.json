@@ -25,10 +25,6 @@
     "login": "Login",
     "logout": "Logout"
   },
-  "footer": {
-    "rights": "All rights reserved.",
-    "cod": "Cash on delivery all over Bangladesh"
-  },
   "home": {
     "heroTag": "New drop",
     "heroStart": "Wear the",
@@ -36,13 +32,37 @@
     "heroEnd": "in you.",
     "heroText": "Streetwear made in Bangladesh. Cash on delivery all over the country.",
     "heroCta": "Shop now",
+    "trending": "Trending:",
+    "shopByCategory": "Shop by category",
+    "startingAt": "Starting at {{price}}",
+    "newArrivals": "New arrivals",
+    "shopAll": "Shop all"
+  },
+  "shop": {
     "resultsFor": "Results for \"{{query}}\"",
     "productCount_one": "{{n}} product",
     "productCount_other": "{{n}} products",
     "clear": "Clear filters",
     "empty": "No products found."
   },
+  "trust": {
+    "codTitle": "Cash on delivery",
+    "codText": "Pay when the parcel reaches you",
+    "deliveryTitle": "Delivery all over Bangladesh",
+    "deliveryText": "{{inside}} inside Dhaka, {{outside}} outside",
+    "exchangeTitle": "Easy size exchange",
+    "exchangeText": "Wrong size? Message us within 3 days",
+    "supportTitle": "Fast support",
+    "supportText": "Call, WhatsApp or Messenger"
+  },
+  "help": {
+    "needHelp": "Need help?",
+    "whatsapp": "Chat on WhatsApp",
+    "messenger": "Message us on Messenger",
+    "backToTop": "Back to top"
+  },
   "product": {
+    "new": "New",
     "soldOut": "Sold out",
     "back": "Back to shop",
     "color": "Color",
@@ -119,6 +139,15 @@
     "cancel": "Cancel order",
     "cancelConfirm": "Cancel this order?",
     "cancelled": "Order cancelled"
+  },
+  "footer": {
+    "about": "Streetwear made in Bangladesh. Bold fits for everyday rebels.",
+    "shop": "Shop",
+    "help": "Help",
+    "contact": "Contact",
+    "follow": "Follow us",
+    "rights": "All rights reserved.",
+    "cod": "Cash on delivery all over Bangladesh"
   },
   "admin": {
     "label": "admin",

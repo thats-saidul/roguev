@@ -1,10 +1,14 @@
 // client/src/pages/store/Home.jsx
-import { Link, useSearchParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useFetch } from "../../lib/useFetch";
-import { num } from "../../lib/format";
+import { TRENDING_SEARCHES } from "../../lib/config";
 import ProductCard from "../../components/ProductCard";
+import CategoryTiles from "../../components/CategoryTiles";
+import TrustStrip from "../../components/TrustStrip";
 import { Empty, ErrorBox, Spinner } from "../../components/ui";
+
+const NEW_ARRIVALS_COUNT = 8;
 
 function Hero() {
   const { t } = useTranslation();
@@ -19,77 +23,91 @@ function Hero() {
         {t("home.heroEnd")}
       </h1>
       <p className="mt-4 max-w-md text-gray-300">{t("home.heroText")}</p>
-      <a
-        href="#products"
+      <Link
+        to="/shop"
         className="mt-8 inline-block rounded-full bg-accent px-6 py-3 text-sm font-bold uppercase tracking-wide hover:opacity-90"
       >
         {t("home.heroCta")}
-      </a>
+      </Link>
     </section>
+  );
+}
+
+function TrendingSearches() {
+  const { t } = useTranslation();
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-sm">
+      <span className="font-semibold text-gray-500">{t("home.trending")}</span>
+      {TRENDING_SEARCHES.map((term) => (
+        <Link
+          key={term}
+          to={`/shop?search=${encodeURIComponent(term)}`}
+          className="rounded-full border border-gray-300 bg-white px-3 py-1 capitalize hover:border-ink"
+        >
+          {term}
+        </Link>
+      ))}
+    </div>
   );
 }
 
 export default function Home() {
   const { t } = useTranslation();
-  const [params] = useSearchParams();
-  const search = params.get("search") || "";
-  const category = params.get("category") || "";
-  const isFiltered = Boolean(search || category);
-
-  const query = new URLSearchParams();
-  if (search) query.set("search", search);
-  if (category) query.set("category", category);
-
-  const { data, loading, error } = useFetch(`/products?${query}`);
+  const { data, loading, error } = useFetch("/products");
   const products = data?.products || [];
-
-  let title = t("nav.all");
-  if (category) title = category;
-  if (search) title = t("home.resultsFor", { query: search });
+  const newArrivals = products.slice(0, NEW_ARRIVALS_COUNT); // API returns newest first
 
   return (
-    <div className="space-y-10">
-      {!isFiltered && <Hero />}
+    <div className="space-y-12">
+      <div className="space-y-4">
+        <Hero />
+        <TrendingSearches />
+      </div>
 
-      <section id="products" className="scroll-mt-40 space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 className="text-2xl font-extrabold uppercase tracking-tight">
-              {title}
-            </h2>
-            {!loading && !error && (
-              <p className="text-sm text-gray-500">
-                {t("home.productCount", {
-                  count: products.length,
-                  n: num(products.length),
-                })}
-              </p>
+      <TrustStrip />
+
+      {loading ? (
+        <Spinner />
+      ) : error ? (
+        <ErrorBox text={error} />
+      ) : (
+        <>
+          <CategoryTiles products={products} />
+
+          <section className="space-y-5">
+            <div className="flex items-end justify-between gap-2">
+              <h2 className="text-2xl font-extrabold uppercase tracking-tight">
+                {t("home.newArrivals")}
+              </h2>
+              <Link
+                to="/shop"
+                className="text-sm font-semibold text-accent hover:underline"
+              >
+                {t("home.shopAll")}
+              </Link>
+            </div>
+
+            {newArrivals.length === 0 ? (
+              <Empty text={t("shop.empty")} />
+            ) : (
+              <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+                {newArrivals.map((p) => (
+                  <ProductCard key={p.id} product={p} />
+                ))}
+              </div>
             )}
-          </div>
-          {isFiltered && (
-            <Link
-              to="/"
-              className="text-sm font-semibold text-accent hover:underline"
-            >
-              {t("home.clear")}
-            </Link>
-          )}
-        </div>
 
-        {loading ? (
-          <Spinner />
-        ) : error ? (
-          <ErrorBox text={error} />
-        ) : products.length === 0 ? (
-          <Empty text={t("home.empty")} />
-        ) : (
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
-            {products.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
-        )}
-      </section>
+            <div className="pt-2 text-center">
+              <Link
+                to="/shop"
+                className="inline-block rounded-full border-2 border-ink px-8 py-3 text-sm font-bold uppercase tracking-wide hover:bg-ink hover:text-white"
+              >
+                {t("home.shopAll")}
+              </Link>
+            </div>
+          </section>
+        </>
+      )}
     </div>
   );
 }

@@ -25,10 +25,6 @@
     "login": "লগইন",
     "logout": "লগআউট"
   },
-  "footer": {
-    "rights": "সর্বস্বত্ব সংরক্ষিত।",
-    "cod": "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি"
-  },
   "home": {
     "heroTag": "নতুন কালেকশন",
     "heroStart": "পরো তোমার",
@@ -36,13 +32,37 @@
     "heroEnd": "স্টাইল।",
     "heroText": "বাংলাদেশে তৈরি স্ট্রিটওয়্যার। সারা দেশে ক্যাশ অন ডেলিভারি।",
     "heroCta": "এখনই কিনুন",
+    "trending": "ট্রেন্ডিং:",
+    "shopByCategory": "ক্যাটাগরি অনুযায়ী কিনুন",
+    "startingAt": "শুরু {{price}} থেকে",
+    "newArrivals": "নতুন এসেছে",
+    "shopAll": "সব পণ্য দেখুন"
+  },
+  "shop": {
     "resultsFor": "\"{{query}}\"-এর ফলাফল",
     "productCount_one": "{{n}}টি পণ্য",
     "productCount_other": "{{n}}টি পণ্য",
     "clear": "ফিল্টার মুছুন",
     "empty": "কোনো পণ্য পাওয়া যায়নি।"
   },
+  "trust": {
+    "codTitle": "ক্যাশ অন ডেলিভারি",
+    "codText": "পার্সেল হাতে পেয়ে টাকা দিন",
+    "deliveryTitle": "সারা বাংলাদেশে ডেলিভারি",
+    "deliveryText": "ঢাকার ভেতরে {{inside}}, বাইরে {{outside}}",
+    "exchangeTitle": "সহজ সাইজ এক্সচেঞ্জ",
+    "exchangeText": "সাইজ না মিললে ৩ দিনের মধ্যে জানান",
+    "supportTitle": "দ্রুত সাহায্য",
+    "supportText": "কল, WhatsApp বা Messenger-এ"
+  },
+  "help": {
+    "needHelp": "সাহায্য লাগবে?",
+    "whatsapp": "WhatsApp-এ কথা বলুন",
+    "messenger": "Messenger-এ মেসেজ দিন",
+    "backToTop": "উপরে যান"
+  },
   "product": {
+    "new": "নতুন",
     "soldOut": "স্টক শেষ",
     "back": "শপে ফিরে যান",
     "color": "রং",
@@ -119,6 +139,15 @@
     "cancel": "অর্ডার বাতিল করুন",
     "cancelConfirm": "অর্ডারটি বাতিল করবেন?",
     "cancelled": "অর্ডার বাতিল হয়েছে"
+  },
+  "footer": {
+    "about": "বাংলাদেশে তৈরি স্ট্রিটওয়্যার। প্রতিদিনের জন্য সাহসী ফিট।",
+    "shop": "শপ",
+    "help": "সাহায্য",
+    "contact": "যোগাযোগ",
+    "follow": "আমাদের ফলো করুন",
+    "rights": "সর্বস্বত্ব সংরক্ষিত।",
+    "cod": "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি"
   },
   "admin": {
     "label": "অ্যাডমিন",

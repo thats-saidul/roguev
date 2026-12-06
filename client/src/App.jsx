@@ -4,6 +4,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import StoreLayout from "./components/layout/StoreLayout";
 import AdminLayout from "./components/layout/AdminLayout";
 import Home from "./pages/store/Home";
+import Shop from "./pages/store/Shop";
 import ProductDetail from "./pages/store/ProductDetail";
 import Cart from "./pages/store/Cart";
 import Checkout from "./pages/store/Checkout";
@@ -26,6 +27,7 @@ export default function App() {
       {/* Customer storefront */}
       <Route element={<StoreLayout />}>
         <Route index element={<Home />} />
+        <Route path="shop" element={<Shop />} />
         <Route path="product/:slug" element={<ProductDetail />} />
         <Route path="cart" element={<Cart />} />
         <Route path="login" element={<Login />} />

@@ -54,3 +54,9 @@ export const COURIERS = [
 ];
 export const PAYMENT_METHODS = ["cod", "bkash", "nagad", "bank", "cash"];
 export const PHONE_REGEX = /^01[3-9]\d{8}$/;
+
+// True if the product was added within the last `days` days
+const DAY_MS = 24 * 60 * 60 * 1000;
+export const isNewProduct = (createdAt, days = 14) =>
+  Boolean(createdAt) &&
+  Date.now() - new Date(createdAt).getTime() < days * DAY_MS;

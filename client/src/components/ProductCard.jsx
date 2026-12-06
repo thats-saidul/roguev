@@ -1,11 +1,13 @@
 // client/src/components/ProductCard.jsx
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { money } from "../lib/format";
+import { NEW_PRODUCT_DAYS } from "../lib/config";
+import { isNewProduct, money } from "../lib/format";
 
 export default function ProductCard({ product }) {
   const { t } = useTranslation();
   const soldOut = Number(product.total_stock) <= 0;
+  const isNew = !soldOut && isNewProduct(product.created_at, NEW_PRODUCT_DAYS);
 
   return (
     <Link to={`/product/${product.slug}`} className="group block">
@@ -21,6 +23,11 @@ export default function ProductCard({ product }) {
         {soldOut && (
           <span className="absolute left-2 top-2 rounded bg-ink px-2 py-1 text-xs font-bold uppercase text-white">
             {t("product.soldOut")}
+          </span>
+        )}
+        {isNew && (
+          <span className="absolute left-2 top-2 rounded bg-accent px-2 py-1 text-xs font-bold uppercase text-white">
+            {t("product.new")}
           </span>
         )}
       </div>

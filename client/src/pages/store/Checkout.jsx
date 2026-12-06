@@ -8,9 +8,8 @@ import { useAuth } from "../../context/AuthContext";
 import { useCart } from "../../context/CartContext";
 import { money, num, PHONE_REGEX } from "../../lib/format";
 import { Button, Card, Field, Input, Textarea } from "../../components/ui";
+import { DELIVERY } from "../../lib/config";
 
-// Display only. Must match DELIVERY_INSIDE_DHAKA / DELIVERY_OUTSIDE_DHAKA in server/.env
-const DELIVERY = { inside_dhaka: 70, outside_dhaka: 130 };
 const ZONES = [
   { value: "inside_dhaka", labelKey: "checkout.insideDhaka" },
   { value: "outside_dhaka", labelKey: "checkout.outsideDhaka" },
