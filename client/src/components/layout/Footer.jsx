@@ -2,7 +2,9 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { FaFacebookF, FaInstagram } from "react-icons/fa";
 import { SOCIAL, STORE } from "../../lib/config";
+import { useTrustItems } from "../trustItems";
 
 function Column({ title, children }) {
   return (
@@ -10,7 +12,7 @@ function Column({ title, children }) {
       <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
         {title}
       </h3>
-      <ul className="space-y-2 text-sm">{children}</ul>
+      <ul className="space-y-2.5 text-sm">{children}</ul>
     </div>
   );
 }
@@ -19,43 +21,60 @@ const linkClass = "hover:text-white";
 
 export default function Footer({ categories = [] }) {
   const { t } = useTranslation();
+  const trust = useTrustItems();
   const socials = [
-    { label: "Facebook", url: SOCIAL.facebook },
-    { label: "Instagram", url: SOCIAL.instagram },
+    { label: "Facebook", url: SOCIAL.facebook, icon: FaFacebookF },
+    { label: "Instagram", url: SOCIAL.instagram, icon: FaInstagram },
   ].filter((s) => s.url);
 
   return (
-    <footer className="bg-ink text-gray-400">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        {/* Brand */}
-        <div className="space-y-4">
-          <p className="text-2xl font-black tracking-tighter text-white">
-            ROGUE<span className="text-accent">V</span>
-          </p>
-          <p className="text-sm leading-relaxed">{t("footer.about")}</p>
-          {socials.length > 0 && (
-            <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-white">
-                {t("footer.follow")}
-              </p>
-              <div className="flex gap-4 text-sm">
-                {socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={linkClass}
-                  >
-                    {s.label}
-                  </a>
-                ))}
-              </div>
-            </div>
+    <footer className="bg-ink text-gray-300">
+      {/* 1 column on mobile, 3 on tablet, 4 on laptop */}
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-10 md:grid-cols-3 lg:grid-cols-4 lg:py-14">
+        <Column title={t("footer.contactInfo")}>
+          {STORE.address && (
+            <li className="flex items-start gap-2">
+              <MapPin size={15} className="mt-0.5 shrink-0" /> {STORE.address}
+            </li>
           )}
-        </div>
+          {STORE.phone && (
+            <li>
+              <a
+                href={`tel:${STORE.phone}`}
+                className={`flex items-center gap-2 ${linkClass}`}
+              >
+                <Phone size={15} /> {STORE.phone}
+              </a>
+            </li>
+          )}
+          {STORE.email && (
+            <li>
+              <a
+                href={`mailto:${STORE.email}`}
+                className={`flex items-center gap-2 ${linkClass}`}
+              >
+                <Mail size={15} /> {STORE.email}
+              </a>
+            </li>
+          )}
+          {socials.length > 0 && (
+            <li className="flex gap-4 pt-2">
+              {socials.map(({ label, url, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className={linkClass}
+                >
+                  <Icon size={18} />
+                </a>
+              ))}
+            </li>
+          )}
+        </Column>
 
-        {/* Shop */}
         <Column title={t("footer.shop")}>
           <li>
             <Link to="/shop" className={linkClass}>
@@ -74,7 +93,6 @@ export default function Footer({ categories = [] }) {
           ))}
         </Column>
 
-        {/* Help */}
         <Column title={t("footer.help")}>
           <li>
             <Link to="/my-orders" className={linkClass}>
@@ -98,38 +116,18 @@ export default function Footer({ categories = [] }) {
           </li>
         </Column>
 
-        {/* Contact */}
-        <Column title={t("footer.contact")}>
-          {STORE.phone && (
-            <li>
-              <a
-                href={`tel:${STORE.phone}`}
-                className={`flex items-center gap-2 ${linkClass}`}
-              >
-                <Phone size={14} /> {STORE.phone}
-              </a>
+        <Column title={t("footer.aboutTitle")}>
+          <li className="leading-relaxed">{t("footer.about")}</li>
+          {trust.map(({ id, icon: Icon, title }) => (
+            <li key={id} className="flex items-center gap-2">
+              <Icon size={15} className="shrink-0 text-accent" /> {title}
             </li>
-          )}
-          {STORE.email && (
-            <li>
-              <a
-                href={`mailto:${STORE.email}`}
-                className={`flex items-center gap-2 ${linkClass}`}
-              >
-                <Mail size={14} /> {STORE.email}
-              </a>
-            </li>
-          )}
-          {STORE.address && (
-            <li className="flex items-start gap-2">
-              <MapPin size={14} className="mt-0.5 shrink-0" /> {STORE.address}
-            </li>
-          )}
+          ))}
         </Column>
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs sm:flex-row sm:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-5 text-xs sm:flex-row sm:justify-between">
           <p>
             &copy; {new Date().getFullYear()} RogueV. {t("footer.rights")}
           </p>

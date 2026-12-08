@@ -8,7 +8,6 @@ export const HERO_SLIDES = [
   {
     id: "hero-1",
     desktop: "/banners/hero-1.jpg",
-    mobile: "/banners/hero-1-mobile.jpg",
     alt: "RogueV new collection",
     link: "/shop",
   },

@@ -15,15 +15,15 @@ export default function ProductRail({
   const { t } = useTranslation();
 
   return (
-    <section className="space-y-4 sm:space-y-5">
-      {/* Title always centered. "See all" sits on the right on bigger screens. */}
+    <section className="space-y-4">
+      {/* Title centered. "See all" on the right on laptop, as a button below on mobile/tablet. */}
       <div className="relative">
-        <h2 className="text-center text-xl font-extrabold tracking-tight sm:text-3xl">
+        <h2 className="text-center text-xl font-bold tracking-tight sm:text-2xl lg:text-3xl">
           {title}
         </h2>
         <Link
           to={seeAllHref}
-          className="absolute right-0 top-1/2 hidden -translate-y-1/2 items-center gap-0.5 text-sm font-semibold text-gray-600 hover:text-accent sm:flex"
+          className="absolute right-0 top-1/2 hidden -translate-y-1/2 items-center gap-0.5 text-sm font-semibold text-gray-700 hover:text-accent lg:flex"
         >
           {t("home.seeAll")} <ChevronRight size={16} />
         </Link>
@@ -43,13 +43,12 @@ export default function ProductRail({
         </Carousel>
       )}
 
-      {/* On mobile "See all" becomes a button under the row */}
-      <div className="text-center sm:hidden">
+      <div className="text-center lg:hidden">
         <Link
           to={seeAllHref}
-          className="inline-flex items-center gap-1 rounded-full border border-ink px-6 py-2 text-sm font-semibold"
+          className="inline-block rounded-full border border-gray-500 px-6 py-1.5 text-xs font-semibold text-gray-800 sm:text-sm"
         >
-          {t("home.seeAll")} <ChevronRight size={16} />
+          {t("home.seeAll")}
         </Link>
       </div>
     </section>

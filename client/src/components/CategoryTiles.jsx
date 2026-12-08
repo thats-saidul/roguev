@@ -21,16 +21,16 @@ export default function CategoryTiles({ products }) {
   if (tiles.length === 0) return null;
 
   return (
-    <section className="space-y-4 sm:space-y-5">
-      <h2 className="text-center text-xl font-extrabold tracking-tight sm:text-3xl">
+    <section className="space-y-4">
+      <h2 className="text-center text-xl font-bold tracking-tight sm:text-2xl lg:text-3xl">
         {t("home.trendingCategories")}
       </h2>
-      <Carousel label={t("home.trendingCategories")}>
+      <Carousel label={t("home.trendingCategories")} arrowTop="center">
         {tiles.map((tile) => (
           <CarouselItem key={tile.name} size="tile">
             <Link
               to={`/shop?category=${encodeURIComponent(tile.name)}`}
-              className="group relative block aspect-4/5 overflow-hidden rounded-lg bg-gray-200"
+              className="group relative block aspect-4/5 overflow-hidden bg-gray-200"
             >
               {tile.image && (
                 <img
@@ -40,7 +40,7 @@ export default function CategoryTiles({ products }) {
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
               )}
-              <span className="absolute inset-x-3 bottom-3 rounded bg-white py-2 text-center text-xs font-bold uppercase tracking-wide text-ink shadow transition group-hover:bg-ink group-hover:text-white sm:inset-x-6 sm:bottom-5 sm:py-2.5 sm:text-sm">
+              <span className="absolute inset-x-[12%] bottom-3 bg-white py-2 text-center text-[11px] font-bold uppercase tracking-wide text-ink shadow transition group-hover:bg-ink group-hover:text-white sm:bottom-4 sm:text-xs">
                 {tile.name}
               </span>
             </Link>

@@ -1,17 +1,17 @@
 // client/src/components/PromoBanners.jsx
 import { Link } from "react-router-dom";
 
-// Two big clickable images side by side (stacked on mobile)
+// Two big clickable images side by side on every screen size
 export default function PromoBanners({ banners }) {
   if (banners.length === 0) return null;
 
   return (
-    <section className="grid gap-4 md:grid-cols-2">
+    <section className="grid grid-cols-2 gap-2">
       {banners.map((b) => (
         <Link
           key={b.id}
           to={b.link}
-          className="group block aspect-4/5 overflow-hidden rounded-xl bg-gray-100"
+          className="group block aspect-4/5 overflow-hidden bg-gray-100"
         >
           <img
             src={b.image}

@@ -32,17 +32,18 @@ export default function Home() {
     .slice(0, RAIL_SIZE);
 
   const tabClass = (active) =>
-    `shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-xs font-semibold uppercase transition sm:px-5 sm:text-sm ${
+    `rounded-full border px-3 py-1 text-[11px] font-semibold uppercase transition sm:px-4 sm:text-xs lg:px-5 lg:py-1.5 lg:text-sm ${
       active
         ? "border-accent bg-accent text-white"
-        : "border-gray-300 bg-white text-gray-700 hover:border-ink"
+        : "border-gray-400 bg-white text-gray-700 hover:border-ink"
     }`;
 
   return (
-    <div className="space-y-10 pb-12 sm:space-y-14 sm:pb-16">
+    <div className="space-y-8 pb-10 lg:space-y-12 lg:pb-16">
       <HeroSlider slides={HERO_SLIDES} interval={HERO_INTERVAL_MS} />
 
-      <div className="mx-auto max-w-7xl space-y-10 px-4 sm:space-y-14">
+      {/* Nearly full width with small side margins, like the reference design */}
+      <div className="mx-auto max-w-[1600px] space-y-8 px-2 sm:px-3 lg:space-y-12">
         {error ? (
           <ErrorBox text={error} />
         ) : !data ? (
@@ -58,20 +59,17 @@ export default function Home() {
                 tab ? `/shop?category=${encodeURIComponent(tab)}` : "/shop"
               }
             >
-              {/* One line of tabs: centered when they fit, swipe sideways when they do not */}
-              <div className="-mx-4 overflow-x-auto px-4 scrollbar-none sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
-                <div className="mx-auto flex w-max gap-2">
-                  {["", ...tabs].map((c) => (
-                    <button
-                      key={c || "all"}
-                      type="button"
-                      onClick={() => setTab(c)}
-                      className={tabClass(tab === c)}
-                    >
-                      {c || t("home.all")}
-                    </button>
-                  ))}
-                </div>
+              <div className="flex flex-wrap justify-center gap-2">
+                {["", ...tabs].map((c) => (
+                  <button
+                    key={c || "all"}
+                    type="button"
+                    onClick={() => setTab(c)}
+                    className={tabClass(tab === c)}
+                  >
+                    {c || t("home.all")}
+                  </button>
+                ))}
               </div>
             </ProductRail>
 

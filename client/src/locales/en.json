@@ -17,6 +17,7 @@
     "closeMenu": "Close menu"
   },
   "nav": {
+    "home": "Home",
     "all": "All products",
     "shop": "Shop",
     "myOrders": "My orders",
@@ -142,6 +143,8 @@
     "cancelled": "Order cancelled"
   },
   "footer": {
+    "contactInfo": "Contact info",
+    "aboutTitle": "About RogueV",
     "about": "Streetwear made in Bangladesh. Bold fits for everyday rebels.",
     "shop": "Shop",
     "help": "Help",

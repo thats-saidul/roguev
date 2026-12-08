@@ -17,7 +17,6 @@ export default function HeroSlider({ slides, interval = 3000 }) {
   const count = slides.length;
 
   // A timer is an external system: state changes only inside its callback.
-  // Restarts after every slide change, so a manual click gets the full interval.
   useEffect(() => {
     if (paused || count < 2) return undefined;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
@@ -45,7 +44,7 @@ export default function HeroSlider({ slides, interval = 3000 }) {
   };
 
   const arrowClass =
-    "absolute top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-ink shadow transition hover:bg-white md:flex";
+    "absolute top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-ink shadow transition hover:bg-white lg:flex";
 
   return (
     <section
@@ -67,7 +66,7 @@ export default function HeroSlider({ slides, interval = 3000 }) {
             to={slide.link || "/shop"}
             tabIndex={i === index ? 0 : -1}
             aria-hidden={i !== index}
-            className="block aspect-4/5 w-full shrink-0 md:aspect-12/5"
+            className="block aspect-12/5 w-full shrink-0"
           >
             <picture className="block h-full w-full">
               {slide.mobile && (
@@ -104,7 +103,7 @@ export default function HeroSlider({ slides, interval = 3000 }) {
             <ChevronRight size={20} />
           </button>
 
-          <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2">
+          <div className="absolute inset-x-0 bottom-2 flex justify-center gap-1.5 sm:bottom-4 sm:gap-2">
             {slides.map((slide, i) => (
               <button
                 key={slide.id}
@@ -112,7 +111,7 @@ export default function HeroSlider({ slides, interval = 3000 }) {
                 onClick={() => goTo(i)}
                 aria-label={t("home.goToSlide", { n: num(i + 1) })}
                 aria-current={i === index}
-                className={`h-2 rounded-full shadow transition-all ${i === index ? "w-6 bg-white" : "w-2 bg-white/60"}`}
+                className={`h-1.5 rounded-full shadow transition-all sm:h-2 ${i === index ? "w-5 bg-white sm:w-6" : "w-1.5 bg-white/60 sm:w-2"}`}
               />
             ))}
           </div>
