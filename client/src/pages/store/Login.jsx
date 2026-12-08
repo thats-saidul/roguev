@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 import { useAuth } from "../../context/AuthContext";
 import { errorMessage } from "../../lib/api";
 import { Button, Card, Field, Input } from "../../components/ui";
-import { SHOW_DEMO } from "../../lib/config";
+import { DEMO_ADMIN, SHOW_DEMO } from "../../lib/config";
 
 const DEMO_ACCOUNTS = [
   {
@@ -16,10 +16,10 @@ const DEMO_ACCOUNTS = [
   },
   {
     labelKey: "auth.demoAdmin",
-    email: "admin@roguev.com",
-    password: "Admin@12345",
+    email: DEMO_ADMIN.email,
+    password: DEMO_ADMIN.password,
   },
-];
+].filter((d) => d.email && d.password);
 
 export default function Login() {
   const { t } = useTranslation();
