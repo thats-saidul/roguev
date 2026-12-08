@@ -1,6 +1,7 @@
 // client/src/components/CategoryTiles.jsx
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { ArrowRight } from "lucide-react";
 import Carousel, { CarouselItem } from "./Carousel";
 
 // One tile per category, using the newest product image of that category
@@ -40,8 +41,16 @@ export default function CategoryTiles({ products }) {
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
               )}
-              <span className="absolute inset-x-[12%] bottom-3 bg-white py-2 text-center text-[11px] font-bold uppercase tracking-wide text-ink shadow transition group-hover:bg-ink group-hover:text-white sm:bottom-4 sm:text-xs">
-                {tile.name}
+
+              {/* White label button. On hover: text turns red and moves left, an arrow slides in. */}
+              <span className="absolute inset-x-[5%] bottom-3 flex items-center bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-ink shadow-sm sm:bottom-5 sm:px-6 sm:py-3 sm:text-sm lg:text-base">
+                <span className="flex-1 text-center transition-colors duration-300 group-hover:text-left group-hover:text-accent">
+                  {tile.name}
+                </span>
+                <ArrowRight
+                  size={20}
+                  className="absolute right-4 -translate-x-2 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:right-6"
+                />
               </span>
             </Link>
           </CarouselItem>

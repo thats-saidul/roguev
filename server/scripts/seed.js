@@ -94,12 +94,13 @@ async function main() {
       const slug = `${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now().toString(36)}`;
       const image = `https://placehold.co/600x750/111111/FFFFFF?text=${encodeURIComponent(p.name)}`;
       const [r] = await pool.query(
-        "INSERT INTO products (name, slug, description, category, base_price, image_url) VALUES (?, ?, ?, ?, ?, ?)",
+        "INSERT INTO products (name, slug, description, category, department, base_price, image_url) VALUES (?, ?, ?, ?, ?, ?, ?)",
         [
           p.name,
           slug,
           `${p.name} by RogueV. Premium fabric, street-ready fit.`,
           p.category,
+          "men",
           p.price,
           image,
         ],

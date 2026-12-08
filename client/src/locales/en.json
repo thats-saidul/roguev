@@ -47,6 +47,15 @@
     "clear": "Clear filters",
     "empty": "No products found."
   },
+  "dept": {
+    "label": "Department",
+    "none": "Not set",
+    "men": "Men",
+    "women": "Women",
+    "kids": "Kid",
+    "newborn": "Newborn",
+    "accessories": "Accessories"
+  },
   "trust": {
     "codTitle": "Cash on delivery",
     "codText": "Pay when the parcel reaches you",

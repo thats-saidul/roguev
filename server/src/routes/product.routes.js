@@ -5,11 +5,12 @@ import { HttpError } from "../utils/httpError.js";
 
 const router = Router();
 
-// GET /api/products?search=&category=
+// GET /api/products?search=&category=&department=
 // sold_count = units sold in confirmed, shipped or delivered orders (used for "Popular Products")
 router.get("/", async (req, res) => {
   const search = String(req.query.search || "").trim();
   const category = String(req.query.category || "").trim();
+  const department = String(req.query.department || "").trim();
   const where = ["p.is_active = 1"];
   const params = [];
 
@@ -21,9 +22,13 @@ router.get("/", async (req, res) => {
     where.push("p.category = ?");
     params.push(category);
   }
+  if (department) {
+    where.push("p.department = ?");
+    params.push(department);
+  }
 
   const [products] = await pool.query(
-    `SELECT p.id, p.name, p.slug, p.category, p.base_price, p.image_url, p.created_at,
+    `SELECT p.id, p.name, p.slug, p.category, p.department, p.base_price, p.image_url, p.created_at,
             MIN(COALESCE(v.price, p.base_price)) AS min_price,
             COALESCE(SUM(v.stock), 0) AS total_stock,
             (SELECT COALESCE(SUM(oi.quantity), 0)
@@ -35,7 +40,7 @@ router.get("/", async (req, res) => {
      FROM products p
      LEFT JOIN product_variants v ON v.product_id = p.id AND v.is_active = 1
      WHERE ${where.join(" AND ")}
-     GROUP BY p.id, p.name, p.slug, p.category, p.base_price, p.image_url, p.created_at
+     GROUP BY p.id, p.name, p.slug, p.category, p.department, p.base_price, p.image_url, p.created_at
      ORDER BY p.created_at DESC`,
     params,
   );

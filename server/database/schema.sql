@@ -27,11 +27,13 @@ CREATE TABLE IF NOT EXISTS products (
   slug VARCHAR(180) NOT NULL UNIQUE,
   description TEXT NULL,
   category VARCHAR(80) NOT NULL DEFAULT '',
+  department VARCHAR(30) NOT NULL DEFAULT '',  -- men, women, kids, newborn, accessories
   base_price DECIMAL(10,2) NOT NULL,
   image_url VARCHAR(500) NULL,
   is_active TINYINT(1) NOT NULL DEFAULT 1,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_products_department (department)
 );
 
 CREATE TABLE IF NOT EXISTS product_variants (

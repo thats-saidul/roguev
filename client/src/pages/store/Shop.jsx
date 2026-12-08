@@ -2,7 +2,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useFetch } from "../../lib/useFetch";
-import { num } from "../../lib/format";
+import { DEPARTMENTS, num } from "../../lib/format";
 import ProductCard from "../../components/ProductCard";
 import { Empty, ErrorBox, Spinner } from "../../components/ui";
 
@@ -11,16 +11,21 @@ export default function Shop() {
   const [params] = useSearchParams();
   const search = params.get("search") || "";
   const category = params.get("category") || "";
-  const isFiltered = Boolean(search || category);
+  const department = DEPARTMENTS.includes(params.get("department"))
+    ? params.get("department")
+    : "";
+  const isFiltered = Boolean(search || category || department);
 
   const query = new URLSearchParams();
   if (search) query.set("search", search);
   if (category) query.set("category", category);
+  if (department) query.set("department", department);
 
   const { data, loading, error } = useFetch(`/products?${query}`);
   const products = data?.products || [];
 
   let title = t("nav.all");
+  if (department) title = t(`dept.${department}`);
   if (category) title = category;
   if (search) title = t("shop.resultsFor", { query: search });
 
@@ -57,7 +62,7 @@ export default function Shop() {
       ) : products.length === 0 ? (
         <Empty text={t("shop.empty")} />
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {products.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}

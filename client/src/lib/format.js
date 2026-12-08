@@ -76,3 +76,6 @@ export const normalizePhone = (value) =>
     .replace(/^\+?88(?=01)/, "");
 
 export const isValidPhone = (value) => PHONE_REGEX.test(normalizePhone(value));
+
+// Who the product is for. Must match DEPARTMENTS in server/src/validators/schemas.js
+export const DEPARTMENTS = ["men", "women", "kids", "newborn", "accessories"];

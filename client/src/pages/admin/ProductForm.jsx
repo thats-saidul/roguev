@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 import { ArrowLeft, Plus } from "lucide-react";
 import { api, errorMessage } from "../../lib/api";
 import { useFetch } from "../../lib/useFetch";
-import { money, num } from "../../lib/format";
+import { DEPARTMENTS, money, num } from "../../lib/format";
 import {
   Button,
   Card,
@@ -14,6 +14,7 @@ import {
   Field,
   Input,
   PageHeader,
+  Select,
   Spinner,
   Textarea,
 } from "../../components/ui";
@@ -30,6 +31,7 @@ const emptyProduct = {
   name: "",
   description: "",
   category: "",
+  department: "",
   basePrice: "",
   imageUrl: "",
   isActive: true,
@@ -39,6 +41,7 @@ const toForm = (p) => ({
   name: p.name,
   description: p.description || "",
   category: p.category || "",
+  department: p.department || "",
   basePrice: p.base_price,
   imageUrl: p.image_url || "",
   isActive: Boolean(p.is_active),
@@ -64,6 +67,16 @@ function ProductFields({ form, setForm }) {
           onChange={set("category")}
           placeholder={t("productForm.categoryHint")}
         />
+      </Field>
+      <Field label={t("dept.label")}>
+        <Select value={form.department} onChange={set("department")}>
+          <option value="">{t("dept.none")}</option>
+          {DEPARTMENTS.map((d) => (
+            <option key={d} value={d}>
+              {t(`dept.${d}`)}
+            </option>
+          ))}
+        </Select>
       </Field>
       <Field label={t("productForm.basePrice")}>
         <Input

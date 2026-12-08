@@ -77,13 +77,14 @@ router.post("/products", validate(productSchema), async (req, res) => {
   const product = await withTransaction(async (conn) => {
     const slug = `${slugify(b.name)}-${Date.now().toString(36)}`;
     const [r] = await conn.query(
-      `INSERT INTO products (name, slug, description, category, base_price, image_url, is_active)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO products (name, slug, description, category, department, base_price, image_url, is_active)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         b.name,
         slug,
         b.description,
         b.category,
+        b.department,
         b.basePrice,
         b.imageUrl || null,
         b.isActive ? 1 : 0,
@@ -101,12 +102,13 @@ router.put("/products/:id", validate(productUpdateSchema), async (req, res) => {
   const b = req.body;
   const [r] = await pool.query(
     `UPDATE products
-     SET name = ?, description = ?, category = ?, base_price = ?, image_url = ?, is_active = ?
+     SET name = ?, description = ?, category = ?, department = ?, base_price = ?, image_url = ?, is_active = ?
      WHERE id = ?`,
     [
       b.name,
       b.description,
       b.category,
+      b.department,
       b.basePrice,
       b.imageUrl || null,
       b.isActive ? 1 : 0,

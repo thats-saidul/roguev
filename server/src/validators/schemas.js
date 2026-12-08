@@ -22,7 +22,7 @@ const optionalPrice = z.preprocess(
   (v) => (v === "" || v === null || v === undefined ? null : Number(v)),
   z.number().min(0).nullable(),
 );
-
+export const DEPARTMENTS = ["men", "women", "kids", "newborn", "accessories"];
 const orderItem = z.object({
   variantId: z.coerce.number().int().positive(),
   quantity: z.coerce.number().int().min(1).max(50),
@@ -62,6 +62,10 @@ export const productSchema = z.object({
   name: text(150).min(2, "Product name is required"),
   description: text(5000).optional().default(""),
   category: text(80).optional().default(""),
+  department: z
+    .enum(["", ...DEPARTMENTS])
+    .optional()
+    .default(""),
   basePrice: z.coerce.number().positive("Price must be more than 0"),
   imageUrl: z
     .string()

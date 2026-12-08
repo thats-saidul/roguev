@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useFetch } from "../../lib/useFetch";
+import { DEPARTMENTS } from "../../lib/format";
 import {
   HERO_INTERVAL_MS,
   HERO_SLIDES,
@@ -18,13 +19,20 @@ const RAIL_SIZE = 10;
 export default function Home() {
   const { t } = useTranslation();
   const { data, error } = useFetch("/products"); // newest first
-  const [tab, setTab] = useState("");
+  const [picked, setPicked] = useState("");
 
   const products = data?.products || [];
-  const tabs = [...new Set(products.map((p) => p.category).filter(Boolean))];
+
+  // Show only departments that have products. The first one is selected by default.
+  const departments = DEPARTMENTS.filter((d) =>
+    products.some((p) => p.department === d),
+  );
+  const activeDept = departments.includes(picked)
+    ? picked
+    : departments[0] || "";
 
   const newArrivals = products
-    .filter((p) => !tab || p.category === tab)
+    .filter((p) => !activeDept || p.department === activeDept)
     .slice(0, RAIL_SIZE);
   // Copy before sorting so the original list is not changed
   const popular = [...products]
@@ -32,10 +40,10 @@ export default function Home() {
     .slice(0, RAIL_SIZE);
 
   const tabClass = (active) =>
-    `rounded-full border px-3 py-1 text-[11px] font-semibold uppercase transition sm:px-4 sm:text-xs lg:px-5 lg:py-1.5 lg:text-sm ${
+    `rounded-full border px-4 py-1 text-xs font-semibold uppercase transition sm:px-5 sm:py-1.5 sm:text-sm lg:px-7 lg:py-2 lg:text-base ${
       active
         ? "border-accent bg-accent text-white"
-        : "border-gray-400 bg-white text-gray-700 hover:border-ink"
+        : "border-gray-500 bg-white text-gray-800 hover:border-accent hover:text-accent"
     }`;
 
   return (
@@ -56,21 +64,23 @@ export default function Home() {
               title={t("home.newArrivals")}
               products={newArrivals}
               seeAllHref={
-                tab ? `/shop?category=${encodeURIComponent(tab)}` : "/shop"
+                activeDept ? `/shop?department=${activeDept}` : "/shop"
               }
             >
-              <div className="flex flex-wrap justify-center gap-2">
-                {["", ...tabs].map((c) => (
-                  <button
-                    key={c || "all"}
-                    type="button"
-                    onClick={() => setTab(c)}
-                    className={tabClass(tab === c)}
-                  >
-                    {c || t("home.all")}
-                  </button>
-                ))}
-              </div>
+              {departments.length > 0 && (
+                <div className="flex flex-wrap justify-center gap-2 lg:gap-6">
+                  {departments.map((d) => (
+                    <button
+                      key={d}
+                      type="button"
+                      onClick={() => setPicked(d)}
+                      className={tabClass(activeDept === d)}
+                    >
+                      {t(`dept.${d}`)}
+                    </button>
+                  ))}
+                </div>
+              )}
             </ProductRail>
 
             <ProductRail title={t("home.popularProducts")} products={popular} />
