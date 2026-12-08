@@ -1,10 +1,19 @@
 // server/src/validators/schemas.js
 import { z } from "zod";
 
-const phone = z
-  .string()
-  .trim()
-  .regex(/^01[3-9]\d{8}$/, "Enter a valid BD mobile number (01XXXXXXXXX)");
+// Accepts "01712-345678", "01712 345678", "+8801712345678", "8801712345678"
+// and turns all of them into "01712345678" before checking
+const normalizePhone = (value) =>
+  typeof value === "string"
+    ? value.replace(/[\s-]/g, "").replace(/^\+?88(?=01)/, "")
+    : value;
+
+const phone = z.preprocess(
+  normalizePhone,
+  z
+    .string()
+    .regex(/^01[3-9]\d{8}$/, "Enter a valid BD mobile number (01XXXXXXXXX)"),
+);
 const email = z.string().trim().toLowerCase().email("Enter a valid email");
 const text = (max) => z.string().trim().max(max);
 

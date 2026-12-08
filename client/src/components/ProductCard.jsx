@@ -11,7 +11,7 @@ export default function ProductCard({ product }) {
 
   return (
     <Link to={`/product/${product.slug}`} className="group block">
-      <div className="relative aspect-4/5 overflow-hidden rounded-xl bg-gray-100">
+      <div className="relative aspect-4/5 overflow-hidden rounded-lg bg-gray-100">
         {product.image_url && (
           <img
             src={product.image_url}
@@ -21,21 +21,21 @@ export default function ProductCard({ product }) {
           />
         )}
         {soldOut && (
-          <span className="absolute left-2 top-2 rounded bg-ink px-2 py-1 text-xs font-bold uppercase text-white">
+          <span className="absolute left-2 top-2 rounded bg-ink px-2 py-1 text-[10px] font-bold uppercase text-white sm:text-xs">
             {t("product.soldOut")}
           </span>
         )}
         {isNew && (
-          <span className="absolute left-2 top-2 rounded bg-accent px-2 py-1 text-xs font-bold uppercase text-white">
+          <span className="absolute left-2 top-2 rounded bg-accent px-2 py-1 text-[10px] font-bold uppercase text-white sm:text-xs">
             {t("product.new")}
           </span>
         )}
       </div>
-      <div className="mt-3 space-y-0.5">
-        <p className="text-xs uppercase tracking-wide text-gray-500">
+      <div className="mt-2 space-y-0.5 sm:mt-3">
+        <p className="text-[11px] uppercase tracking-wide text-gray-500 sm:text-xs">
           {product.category}
         </p>
-        <h3 className="font-semibold group-hover:text-accent">
+        <h3 className="line-clamp-2 text-sm font-semibold leading-snug group-hover:text-accent sm:text-base">
           {product.name}
         </h3>
         <p className="text-sm font-bold">

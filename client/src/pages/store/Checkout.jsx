@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 import { api, errorMessage } from "../../lib/api";
 import { useAuth } from "../../context/AuthContext";
 import { useCart } from "../../context/CartContext";
-import { money, num, PHONE_REGEX } from "../../lib/format";
+import { isValidPhone, money, num } from "../../lib/format";
 import { Button, Card, Field, Input, Textarea } from "../../components/ui";
 import { DELIVERY } from "../../lib/config";
 
@@ -39,7 +39,7 @@ export default function Checkout() {
     const e = {};
     if (form.shippingName.trim().length < 2)
       e.shippingName = t("checkout.errName");
-    if (!PHONE_REGEX.test(form.shippingPhone.trim()))
+    if (!isValidPhone(form.shippingPhone))
       e.shippingPhone = t("checkout.errPhone");
     if (form.shippingAddress.trim().length < 10)
       e.shippingAddress = t("checkout.errAddress");

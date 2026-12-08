@@ -20,8 +20,7 @@ export function Button({ variant = "primary", className = "", ...props }) {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-ink focus:ring-2 focus:ring-ink/10";
-
+  "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-base outline-none transition focus:border-ink focus:ring-2 focus:ring-ink/10 sm:text-sm";
 export const Input = (props) => <input className={inputClass} {...props} />;
 export const Textarea = (props) => (
   <textarea className={inputClass} rows={3} {...props} />

@@ -68,3 +68,11 @@ export const shortDate = (ymd) =>
     day: "numeric",
     month: "short",
   });
+
+// Same rule as the server: remove spaces, dashes and the +88 / 88 prefix
+export const normalizePhone = (value) =>
+  String(value || "")
+    .replace(/[\s-]/g, "")
+    .replace(/^\+?88(?=01)/, "");
+
+export const isValidPhone = (value) => PHONE_REGEX.test(normalizePhone(value));

@@ -26,16 +26,17 @@
     "logout": "Logout"
   },
   "home": {
-    "heroTag": "New drop",
-    "heroStart": "Wear the",
-    "heroAccent": "rebel",
-    "heroEnd": "in you.",
-    "heroText": "Streetwear made in Bangladesh. Cash on delivery all over the country.",
-    "heroCta": "Shop now",
-    "trending": "Trending:",
-    "shopByCategory": "Shop by category",
-    "startingAt": "Starting at {{price}}",
-    "newArrivals": "New arrivals",
+    "featured": "Featured collections",
+    "prevSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "goToSlide": "Go to slide {{n}}",
+    "scrollLeft": "Scroll left",
+    "scrollRight": "Scroll right",
+    "trendingCategories": "Trending Categories",
+    "newArrivals": "New Arrivals",
+    "popularProducts": "Popular Products",
+    "seeAll": "See all",
+    "all": "All",
     "shopAll": "Shop all"
   },
   "shop": {
@@ -176,6 +177,9 @@
   },
   "errors": {
     "generic": "Something went wrong",
-    "network": "Cannot reach the server. Is it running?"
+    "network": "Cannot reach the server. Is it running?",
+    "crashTitle": "Something broke on this page",
+    "crashText": "Sorry about that. Please go back to the home page and try again.",
+    "reload": "Go to home page"
   }
 }

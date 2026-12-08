@@ -6,7 +6,13 @@ import toast from "react-hot-toast";
 import { Search, X } from "lucide-react";
 import { api, errorMessage } from "../../lib/api";
 import { DELIVERY } from "../../lib/config";
-import { money, num, PAYMENT_METHODS, PHONE_REGEX } from "../../lib/format";
+import {
+  isValidPhone,
+  money,
+  normalizePhone,
+  num,
+  PAYMENT_METHODS,
+} from "../../lib/format";
 import {
   Button,
   Card,
@@ -47,8 +53,8 @@ export default function NewOrder() {
 
   // When the phone is typed, fill in name and address of a returning customer
   const lookupCustomer = async () => {
-    const phone = form.customerPhone.trim();
-    if (!PHONE_REGEX.test(phone)) return;
+    const phone = normalizePhone(form.customerPhone);
+    if (!isValidPhone(phone)) return;
     try {
       const { data } = await api.get(`/admin/customers?search=${phone}`);
       const c = data.customers.find((x) => x.phone === phone);
@@ -119,14 +125,14 @@ export default function NewOrder() {
   const submit = async (e) => {
     e.preventDefault();
     if (items.length === 0) return toast.error(t("newOrder.errItems"));
-    if (!PHONE_REGEX.test(form.customerPhone.trim()))
+    if (!isValidPhone(form.customerPhone))
       return toast.error(t("newOrder.errPhone"));
 
     setSaving(true);
     try {
       const { data } = await api.post("/admin/orders", {
         ...form,
-        customerPhone: form.customerPhone.trim(),
+        customerPhone: normalizePhone(form.customerPhone),
         items: items.map((i) => ({
           variantId: i.variantId,
           quantity: i.quantity,

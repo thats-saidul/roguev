@@ -16,6 +16,7 @@ import { num } from "../../lib/format";
 import { STORE } from "../../lib/config";
 import LanguageSwitcher from "../LanguageSwitcher";
 import FloatingHelp from "../FloatingHelp";
+import TrustTicker from "../TrustTicker";
 import Footer from "./Footer";
 
 const categoryHref = (c) =>
@@ -54,7 +55,7 @@ function SearchBar({ categories, className = "" }) {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder={t("header.searchPlaceholder")}
-        className="h-full min-w-0 flex-1 bg-transparent px-5 text-sm outline-none"
+        className="h-full min-w-0 flex-1 bg-transparent px-5 text-base outline-none sm:text-sm"
       />
       <select
         value={category}
@@ -102,11 +103,11 @@ export default function StoreLayout() {
         {t("header.announcement")}
       </div>
 
-      {/* 2. Small utility links (desktop only) */}
-      <div className="hidden border-b border-gray-100 bg-white md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 text-sm text-gray-600">
-          <p>{t("header.tagline")}</p>
-          <div className="flex items-center gap-5">
+      {/* 2. Trust ticker (all screens) + small utility links (desktop only) */}
+      <div className="border-b border-gray-100 bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-2 text-sm text-gray-600">
+          <TrustTicker />
+          <div className="hidden shrink-0 items-center gap-5 md:flex">
             {user?.role === "customer" && (
               <Link to="/my-orders" className="hover:text-ink">
                 {t("nav.myOrders")}
@@ -272,7 +273,13 @@ export default function StoreLayout() {
         )}
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">
+      <main
+        className={
+          location.pathname === "/"
+            ? "w-full flex-1"
+            : "mx-auto w-full max-w-7xl flex-1 px-4 py-8"
+        }
+      >
         <Outlet />
       </main>
 

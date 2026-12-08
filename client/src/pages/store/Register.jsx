@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import { useAuth } from "../../context/AuthContext";
 import { errorMessage } from "../../lib/api";
-import { PHONE_REGEX } from "../../lib/format";
+import { isValidPhone, normalizePhone } from "../../lib/format";
 import { Button, Card, Field, Input } from "../../components/ui";
 
 export default function Register() {
@@ -25,13 +25,12 @@ export default function Register() {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!PHONE_REGEX.test(form.phone.trim()))
-      return toast.error(t("auth.errPhone"));
+    if (!isValidPhone(form.phone)) return toast.error(t("auth.errPhone"));
     if (form.password.length < 6) return toast.error(t("auth.errPassword"));
 
     setSaving(true);
     try {
-      await register({ ...form, phone: form.phone.trim() });
+      await register({ ...form, phone: normalizePhone(form.phone) });
       toast.success(t("auth.created"));
       navigate(location.state?.from || "/", { replace: true });
     } catch (err) {
