@@ -10,6 +10,15 @@
 - [ ] Mobile polish, validation, error handling
 - [ ] Deploy: TiDB Cloud + Vercel, demo data, README, walkthrough video
 
+## Version 1 - Client-ready (planned order)
+
+- [ ] Step 14: Admin / employee roles, employee management, phone OTP verification
+- [ ] Step 15: Cloudinary image upload, multiple images per product, replace/delete/reorder, zoom
+- [ ] Step 16: Admin-managed store settings (contact, socials, delivery charges) and banners
+- [ ] Step 17: Public order tracking (order no + phone), order success page
+- [ ] Step 18: SEO - per-page meta, Open Graph, Product JSON-LD, sitemap.xml, robots.txt, bn/en URLs, custom domain, Search Console
+- [ ] Step 19: Handover - client-owned accounts, rotate all secrets, admin guide, README, backups
+
 ## Version 2 - planned
 
 - [ ] Order tracking page (order number + phone, no login needed)
