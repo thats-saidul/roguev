@@ -23,6 +23,10 @@ router.post("/", validate(checkoutSchema), async (req, res) => {
   const customerId = req.user.customerId;
   if (!customerId) throw new HttpError(400, "Customer profile not found");
 
+  if (!req.user.phoneVerified) {
+    throw new HttpError(403, "Please verify your phone number before ordering");
+  }
+
   const deliveryCharge =
     b.deliveryZone === "inside_dhaka"
       ? Number(process.env.DELIVERY_INSIDE_DHAKA || 70)
@@ -30,9 +34,14 @@ router.post("/", validate(checkoutSchema), async (req, res) => {
 
   const order = await withTransaction(async (conn) => {
     const { lines, subtotal } = await buildOrderLines(conn, b.items);
-    await conn.query("UPDATE customers SET address = ? WHERE id = ?", [
-      b.shippingAddress,
-      customerId,
+    // Save the address. New accounts have no name yet, so take it from the first order.
+    await conn.query(
+      "UPDATE customers SET address = ?, name = IF(name = '', ?, name) WHERE id = ?",
+      [b.shippingAddress, b.shippingName, customerId],
+    );
+    await conn.query("UPDATE users SET name = ? WHERE id = ? AND name = ''", [
+      b.shippingName,
+      req.user.id,
     ]);
     return insertOrder(conn, {
       customerId,

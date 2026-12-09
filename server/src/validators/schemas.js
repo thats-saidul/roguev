@@ -29,20 +29,88 @@ const orderItem = z.object({
 });
 
 // ---------- Auth ----------
-export const registerSchema = z.object({
-  name: text(100).min(2, "Name is too short"),
-  email,
-  phone,
-  password: z
+// Strong enough for a shop: 8+ characters with at least one letter and one number.
+// The website also shows tips (upper case, symbol, 12+ characters) for a stronger one.
+export const password = z
+  .string()
+  .min(8, "Password must be at least 8 characters")
+  .max(100, "Password is too long")
+  .regex(/[A-Za-z]/, "Password must contain at least one letter")
+  .regex(/\d/, "Password must contain at least one number");
+
+// Empty phone becomes null (employees may have no phone)
+const optionalPhone = z.preprocess(
+  (v) => (v === "" || v === null || v === undefined ? null : normalizePhone(v)),
+  z
     .string()
-    .min(6, "Password must be at least 6 characters")
-    .max(100),
+    .regex(/^01[3-9]\d{8}$/, "Enter a valid BD mobile number (01XXXXXXXXX)")
+    .nullable(),
+);
+
+const otpCode = z
+  .string()
+  .trim()
+  .regex(/^\d{6}$/, "Enter the 6-digit code");
+
+// Email or phone number, used by login and forgot password
+const identifier = z
+  .string()
+  .trim()
+  .min(3, "Enter your email or phone number")
+  .max(150);
+
+// Step 1 of registration: the account is created only after the phone code is checked
+export const registerSchema = z.object({
+  phone,
+  email,
+  password,
+});
+
+export const registerVerifySchema = z.object({
+  phone,
+  code: otpCode,
 });
 
 export const loginSchema = z.object({
-  email,
+  identifier,
   password: z.string().min(1, "Password is required"),
 });
+
+export const forgotPasswordSchema = z.object({ identifier });
+
+export const resetPasswordSchema = z.object({
+  identifier,
+  code: otpCode,
+  password,
+});
+
+export const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1, "Enter your current password"),
+  newPassword: password,
+});
+
+export const profileSchema = z.object({
+  name: text(100).min(2, "Name is too short"),
+  email,
+  currentPassword: z.string().optional().default(""), // needed only when the email changes
+});
+
+// ---------- Employees (admin only) ----------
+export const employeeCreateSchema = z.object({
+  name: text(100).min(2, "Name is too short"),
+  email,
+  phone: optionalPhone.optional().default(null),
+  password,
+});
+
+export const employeeUpdateSchema = z.object({
+  name: text(100).min(2, "Name is too short").optional(),
+  email: email.optional(),
+  phone: optionalPhone.optional(),
+  isActive: z.boolean().optional(),
+});
+
+export const employeePasswordSchema = z.object({ password });
 
 // ---------- Products ----------
 export const variantSchema = z.object({

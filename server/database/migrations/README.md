@@ -18,3 +18,17 @@ Every database change after the first deploy goes here as a new numbered file.
 - `npm run db:migrate` - apply pending files (local)
 - `npm run db:status:cloud` - list applied / pending files (cloud)
 - `npm run db:migrate:cloud` - apply pending files (cloud)
+
+## New, empty database
+
+`schema.sql` is the old starting point, so a brand-new database needs all migrations too:
+
+```bash
+npm run db:setup     # tables from schema.sql
+npm run db:migrate   # every change since then
+npm run db:seed      # admin + demo data
+```
+
+## Applied files
+
+- `001_auth_roles.sql` - one account per phone, employee access on/off, phone verification, one-time codes

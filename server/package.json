@@ -16,7 +16,9 @@
     "db:seed:cloud": "node --env-file=.env.cloud scripts/seed.js",
     "db:migrate:cloud": "node --env-file=.env.cloud scripts/migrate.js",
     "db:status:cloud": "node --env-file=.env.cloud scripts/migrate.js --status",
-    "db:backup:cloud": "node --env-file=.env.cloud scripts/backup.js"
+    "db:backup:cloud": "node --env-file=.env.cloud scripts/backup.js",
+    "admin:reset": "node scripts/reset-admin.js",
+    "admin:reset:cloud": "node --env-file=.env.cloud scripts/reset-admin.js"
   },
   "engines": {
     "node": ">=20"

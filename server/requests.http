@@ -9,7 +9,7 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-  "email": "admin@roguev.com",
+  "identifier": "admin@roguev.com",
   "password": "Admin@12345"
 }
 
@@ -18,19 +18,18 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-  "email": "admin@roguev.com",
+  "identifier": "admin@roguev.com",
   "password": "wrong123"
 }
 
-### Test 3: Register new customer (expect 201, second time 409)
+### Test 3: Register step 1 - sends a code (expect 202; 409 if this phone or email already has an account)
 POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
 {
-  "name": "Test User",
   "email": "test@example.com",
   "phone": "01811111111",
-  "password": "test123"
+  "password": "Test1234"
 }
 
 ### Test 4: Invalid phone (expect 400)
@@ -38,10 +37,9 @@ POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
 {
-  "name": "Test User 2",
   "email": "test2@example.com",
   "phone": "0123",
-  "password": "test123"
+  "password": "Test1234"
 }
 
 ### Test 5a: Me with token (expect 200)
@@ -50,6 +48,8 @@ Authorization: Bearer {{adminLogin.response.body.token}}
 
 ### Test 5b: Me without token (expect 401)
 GET {{baseUrl}}/auth/me
+
+
 ### ================= STEP 5: PRODUCTS =================
 
 ### Public: product list
@@ -152,11 +152,13 @@ GET {{baseUrl}}/admin/products
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
-{ "email": "customer@roguev.com", "password": "Customer@123" }
+{ "identifier": "customer@roguev.com", "password": "Customer@123" }
 
 ### Security: admin route with customer token (expect 403)
 GET {{baseUrl}}/admin/products
 Authorization: Bearer {{customerLogin.response.body.token}}
+
+
 ### ================= STEP 6: ORDERS =================
 ### Run "Test 1: Admin login" and "Security: customer login" first
 
@@ -365,6 +367,8 @@ Authorization: Bearer {{adminLogin.response.body.token}}
 ### Search by phone
 GET {{baseUrl}}/admin/orders?search=01912345678
 Authorization: Bearer {{adminLogin.response.body.token}}
+
+
 ### ================= STEP 7: CUSTOMERS, DASHBOARD, EXPORT =================
 ### Run "Test 1: Admin login" first
 
@@ -403,3 +407,69 @@ Authorization: Bearer {{adminLogin.response.body.token}}
 
 ### Export without token (expect 401)
 GET {{baseUrl}}/admin/export/orders.csv
+
+
+### ================= STEP 14: ROLES, EMPLOYEES, PHONE CODE =================
+### Run "Test 1: Admin login" first
+
+### 14.1 Login with phone number instead of email (expect 200)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "identifier": "01700000000", "password": "Customer@123" }
+
+### 14.2 Register step 1 - sends a code (look at the server terminal), expect 202
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{ "phone": "01855555555", "email": "step14b@example.com", "password": "Test1234" }
+
+### 14.3 Register step 2 - put the 6-digit code from the terminal here, expect 201
+POST {{baseUrl}}/auth/register/verify
+Content-Type: application/json
+
+{ "phone": "01822222222", "code": "000000" }
+
+### 14.4 Weak password (expect 400)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{ "phone": "01833333333", "email": "weak@example.com", "password": "abcdefgh" }
+
+### 14.5 Admin: create an employee (expect 201)
+# @name createEmployee
+POST {{baseUrl}}/admin/employees
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "name": "Test Employee", "email": "staff1@example.com", "password": "Staff1234" }
+
+### 14.6 Employee login (expect 200)
+# @name staffLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "identifier": "staff1@example.com", "password": "Staff1234" }
+
+### 14.7 Employee: work summary (expect 200)
+GET {{baseUrl}}/admin/work-summary
+Authorization: Bearer {{staffLogin.response.body.token}}
+
+### 14.8 Employee: sales dashboard (expect 403)
+GET {{baseUrl}}/admin/dashboard
+Authorization: Bearer {{staffLogin.response.body.token}}
+
+### 14.9 Employee: employees list (expect 403)
+GET {{baseUrl}}/admin/employees
+Authorization: Bearer {{staffLogin.response.body.token}}
+
+### 14.10 Admin: turn off the employee's access (expect 200)
+PATCH {{baseUrl}}/admin/employees/{{createEmployee.response.body.employee.id}}
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "isActive": false }
+
+### 14.11 Employee token after access is off (expect 401)
+GET {{baseUrl}}/admin/work-summary
+Authorization: Bearer {{staffLogin.response.body.token}}
