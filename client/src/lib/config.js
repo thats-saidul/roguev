@@ -32,3 +32,8 @@ export const DEMO_ADMIN = {
   email: env.VITE_DEMO_ADMIN_EMAIL || "",
   password: env.VITE_DEMO_ADMIN_PASSWORD || "",
 };
+
+export const DEMO_STAFF = {
+  email: env.VITE_DEMO_STAFF_EMAIL || "",
+  password: env.VITE_DEMO_STAFF_PASSWORD || "",
+};

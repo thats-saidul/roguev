@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import { ArrowLeft, PackageCheck } from "lucide-react";
 import { api, errorMessage } from "../../lib/api";
 import { useFetch } from "../../lib/useFetch";
+import { useAuth } from "../../context/AuthContext";
 import {
   COURIERS,
   dateTime,
@@ -63,6 +64,7 @@ export default function OrderDetail() {
 
 function OrderView({ data, reload }) {
   const { t } = useTranslation();
+  const { isAdmin } = useAuth();
   const { order: o, customerStats: stats } = data;
 
   const [courier, setCourier] = useState({
@@ -319,12 +321,17 @@ function OrderView({ data, reload }) {
           {/* Customer */}
           <Card className="space-y-1 text-sm">
             <h2 className="mb-2 font-bold">{t("order.customer")}</h2>
-            <Link
-              to={`/admin/customers/${o.customer_id}`}
-              className="font-semibold hover:text-accent"
-            >
-              {o.shipping_name}
-            </Link>
+            {/* The customer page is admin only */}
+            {isAdmin ? (
+              <Link
+                to={`/admin/customers/${o.customer_id}`}
+                className="font-semibold hover:text-accent"
+              >
+                {o.shipping_name}
+              </Link>
+            ) : (
+              <p className="font-semibold">{o.shipping_name}</p>
+            )}
             <p>
               <a
                 href={`tel:${o.shipping_phone}`}

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import { Download, PlusCircle } from "lucide-react";
 import { useFetch } from "../../lib/useFetch";
+import { useAuth } from "../../context/AuthContext";
 import { downloadFile, errorMessage } from "../../lib/api";
 import {
   dateTime,
@@ -27,6 +28,7 @@ import SearchForm from "../../components/SearchForm";
 export default function Orders() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { isAdmin } = useAuth(); // CSV export is for the admin only
   const [params, setParams] = useSearchParams();
 
   // All filters live in the URL, e.g. /admin/orders?status=shipped&page=2
@@ -61,9 +63,11 @@ export default function Orders() {
   return (
     <div>
       <PageHeader title={t("orders.title")}>
-        <Button variant="outline" onClick={exportCsv}>
-          <Download size={16} /> {t("orders.export")}
-        </Button>
+        {isAdmin && (
+          <Button variant="outline" onClick={exportCsv}>
+            <Download size={16} /> {t("orders.export")}
+          </Button>
+        )}
         <Link
           to="/admin/orders/new"
           className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white"

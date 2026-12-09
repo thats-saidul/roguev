@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import { Download, PlusCircle } from "lucide-react";
 import { useFetch } from "../../lib/useFetch";
+import { useAuth } from "../../context/AuthContext";
 import { downloadFile, errorMessage } from "../../lib/api";
 import { money, num } from "../../lib/format";
 import {
@@ -18,6 +19,7 @@ import {
 export default function Products() {
   const { t } = useTranslation();
   const { data, error } = useFetch("/admin/products");
+  const { isAdmin } = useAuth(); // stock CSV export is for the admin only
 
   const exportStock = () =>
     downloadFile("/admin/export/stock.csv", "roguev-stock.csv").catch((err) =>
@@ -27,9 +29,11 @@ export default function Products() {
   return (
     <div>
       <PageHeader title={t("products.title")}>
-        <Button variant="outline" onClick={exportStock}>
-          <Download size={16} /> {t("products.exportStock")}
-        </Button>
+        {isAdmin && (
+          <Button variant="outline" onClick={exportStock}>
+            <Download size={16} /> {t("products.exportStock")}
+          </Button>
+        )}
         <Link
           to="/admin/products/new"
           className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white"

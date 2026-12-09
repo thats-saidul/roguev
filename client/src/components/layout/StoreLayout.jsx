@@ -85,7 +85,7 @@ function SearchBar({ categories, className = "", autoFocus = false, onDone }) {
 
 export default function StoreLayout() {
   const { t } = useTranslation();
-  const { user, isAdmin, logout } = useAuth();
+  const { user, isPanelUser, logout } = useAuth();
   const { count } = useCart();
   const location = useLocation();
   const [params] = useSearchParams();
@@ -95,10 +95,13 @@ export default function StoreLayout() {
   const { data } = useFetch("/products/categories");
   const categories = data?.categories || [];
 
-  const accountLink = !user ? "/login" : isAdmin ? "/admin" : "/my-orders";
+  // Guest -> login, employee/admin -> panel, customer -> My account
+  const accountLink = !user ? "/login" : isPanelUser ? "/admin" : "/account";
   const activeCategory =
     location.pathname === "/shop" ? params.get("category") || "" : null;
   const isHome = location.pathname === "/";
+  // Login / registration pages: full width, no footer (Sailor style)
+  const isAuthPage = ["/login", "/register"].includes(location.pathname);
 
   const toggleMenu = () => {
     setMenuOpen(!menuOpen);
@@ -128,7 +131,12 @@ export default function StoreLayout() {
                 {t("nav.myOrders")}
               </Link>
             )}
-            {isAdmin && (
+            {user?.role === "customer" && (
+              <Link to="/account" className="hover:text-ink">
+                {t("nav.account")}
+              </Link>
+            )}
+            {isPanelUser && (
               <Link to="/admin" className="hover:text-ink">
                 {t("nav.admin")}
               </Link>
@@ -276,7 +284,12 @@ export default function StoreLayout() {
                     {t("nav.myOrders")}
                   </Link>
                 )}
-                {isAdmin && (
+                {user?.role === "customer" && (
+                  <Link to="/account" className="block px-3 py-2">
+                    {t("nav.account")}
+                  </Link>
+                )}
+                {isPanelUser && (
                   <Link to="/admin" className="block px-3 py-2">
                     {t("nav.admin")}
                   </Link>
@@ -310,13 +323,15 @@ export default function StoreLayout() {
 
       <main
         className={
-          isHome ? "w-full flex-1" : "mx-auto w-full max-w-7xl flex-1 px-4 py-8"
+          isHome || isAuthPage
+            ? "w-full flex-1"
+            : "mx-auto w-full max-w-7xl flex-1 px-4 py-8"
         }
       >
         <Outlet />
       </main>
 
-      <Footer categories={categories} />
+      {!isAuthPage && <Footer categories={categories} />}
       <FloatingHelp />
       <BottomNav accountLink={accountLink} />
     </div>

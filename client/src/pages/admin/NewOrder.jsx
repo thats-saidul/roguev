@@ -56,8 +56,8 @@ export default function NewOrder() {
     const phone = normalizePhone(form.customerPhone);
     if (!isValidPhone(phone)) return;
     try {
-      const { data } = await api.get(`/admin/customers?search=${phone}`);
-      const c = data.customers.find((x) => x.phone === phone);
+      const { data } = await api.get(`/admin/customer-lookup?phone=${phone}`);
+      const c = data.customer;
       if (!c) return;
       setForm((f) => ({
         ...f,
