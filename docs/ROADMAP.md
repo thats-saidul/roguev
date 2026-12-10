@@ -12,7 +12,12 @@
 
 ## Version 1 - Client-ready (planned order)
 
-- [ ] Step 14: Admin / employee roles, employee management, phone OTP verification
+- [x] Step 14: Admin / employee roles, employee management, phone OTP verification
+  - One admin; employees created only by the admin; access on/off; admin resets employee passwords
+  - Separate dashboards: admin (sales) and employee (daily work)
+  - Login with email or phone, Sailor-style login/registration tabs, forgot password by phone code
+  - One phone = one account; password strength rules; customers change their own password
+  - Later: real SMS gateway (SMS_PROVIDER), login attempt limit
 - [ ] Step 15: Cloudinary image upload, multiple images per product, replace/delete/reorder, zoom
 - [ ] Step 16: Admin-managed store settings (contact, socials, delivery charges) and banners
 - [ ] Step 17: Public order tracking (order no + phone), order success page
