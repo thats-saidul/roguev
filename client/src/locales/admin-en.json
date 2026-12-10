@@ -246,5 +246,30 @@
     "left": "{{n}} left",
     "newOrder": "New order",
     "addProduct": "Add product"
+  },
+  "photos": {
+    "title": "Photos",
+    "hint": "The first photo is the cover in the shop. Use sharp photos, 1200 px wide or bigger (JPG, PNG, WEBP, HEIC, up to {{mb}} MB).",
+    "add": "Add photos",
+    "drop": "or drag photos here",
+    "empty": "No photos yet. Add at least one so customers can see the product.",
+    "cover": "Cover",
+    "makeCover": "Make cover",
+    "moveLeft": "Move left",
+    "moveRight": "Move right",
+    "replace": "Replace",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this photo? It will also be removed from Cloudinary.",
+    "uploading": "Uploading {{name}}... {{p}}%",
+    "added": "Photo added",
+    "replaced": "Photo replaced",
+    "deleted": "Photo deleted",
+    "orderSaved": "Photo order saved",
+    "tooBig": "{{name}} is bigger than {{mb}} MB",
+    "notImage": "{{name}} is not a photo (JPG, PNG, WEBP or HEIC)",
+    "full": "A product can have at most {{max}} photos",
+    "small": "{{name}} is small ({{w}} x {{h}} px). For a sharp zoom use 1200 px or bigger.",
+    "newHint": "Photos: save the product first, then you can add photos on the next page.",
+    "afterCreate": "Product created. Now add photos below."
   }
 }

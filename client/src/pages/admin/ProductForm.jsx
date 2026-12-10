@@ -18,6 +18,7 @@ import {
   Spinner,
   Textarea,
 } from "../../components/ui";
+import ProductImages from "../../components/admin/ProductImages";
 
 const emptyVariant = {
   size: "",
@@ -33,7 +34,6 @@ const emptyProduct = {
   category: "",
   department: "",
   basePrice: "",
-  imageUrl: "",
   isActive: true,
 };
 
@@ -43,7 +43,6 @@ const toForm = (p) => ({
   category: p.category || "",
   department: p.department || "",
   basePrice: p.base_price,
-  imageUrl: p.image_url || "",
   isActive: Boolean(p.is_active),
 });
 
@@ -87,22 +86,13 @@ function ProductFields({ form, setForm }) {
           onChange={set("basePrice")}
         />
       </Field>
-      <Field label={t("productForm.imageUrl")}>
-        <Input
-          value={form.imageUrl}
-          onChange={set("imageUrl")}
-          placeholder="https://..."
-        />
-        <span className="block text-xs text-gray-500">
-          {t("productForm.imageNote")}
-        </span>
-      </Field>
+
       <div className="sm:col-span-2">
         <Field label={t("productForm.description")}>
           <Textarea value={form.description} onChange={set("description")} />
         </Field>
       </div>
-      <div className="flex items-center justify-between gap-4 sm:col-span-2">
+      <div className="sm:col-span-2">
         <label className="flex items-center gap-2 text-sm">
           <input
             type="checkbox"
@@ -111,13 +101,6 @@ function ProductFields({ form, setForm }) {
           />
           {t("productForm.active")}
         </label>
-        {form.imageUrl && (
-          <img
-            src={form.imageUrl}
-            alt=""
-            className="h-20 w-16 rounded object-cover"
-          />
-        )}
       </div>
     </Card>
   );
@@ -145,7 +128,7 @@ function NewProduct() {
         ...form,
         variants: filled,
       });
-      toast.success(t("productForm.created"));
+      toast.success(t("photos.afterCreate"), { duration: 5000 });
       navigate(`/admin/products/${data.product.id}`, { replace: true });
     } catch (err) {
       toast.error(errorMessage(err));
@@ -157,6 +140,10 @@ function NewProduct() {
   return (
     <form onSubmit={save} className="space-y-6">
       <ProductFields form={form} setForm={setForm} />
+
+      <p className="rounded-lg border border-dashed border-gray-300 bg-white p-4 text-sm text-gray-600">
+        {t("photos.newHint")}
+      </p>
 
       <Card className="space-y-3">
         <h2 className="font-bold">{t("productForm.variants")}</h2>
@@ -229,6 +216,8 @@ function EditProduct({ id }) {
     <div className="space-y-6">
       {/* Re-created only when the product itself is saved, not when stock changes */}
       <ProductDetailsForm key={p.updated_at} product={p} />
+      {/* Photos keep their own list, so saving stock does not reload them */}
+      <ProductImages product={p} />
       <VariantManager product={p} reload={reload} />
     </div>
   );

@@ -8,6 +8,7 @@ import { useFetch } from "../../lib/useFetch";
 import { useCart } from "../../context/CartContext";
 import { money, num } from "../../lib/format";
 import { Button, ErrorBox, Spinner } from "../../components/ui";
+import ProductGallery from "../../components/ProductGallery";
 
 export default function ProductDetail() {
   const { t } = useTranslation();
@@ -22,6 +23,13 @@ export default function ProductDetail() {
   if (error) return <ErrorBox text={error} />;
 
   const p = data.product;
+  // All photos in order. Older products may only have the single cover link.
+  const photos =
+    p.images?.length > 0
+      ? p.images
+      : p.image_url
+        ? [{ id: 0, url: p.image_url }]
+        : [];
   const colors = [...new Set(p.variants.map((v) => v.color))];
   const activeColor = color || colors[0];
   const sizeOptions = p.variants.filter((v) => v.color === activeColor);
@@ -49,7 +57,7 @@ export default function ProductDetail() {
         size: variant.size,
         color: variant.color,
         price: variant.price,
-        imageUrl: p.image_url,
+        imageUrl: photos[0]?.url || null,
         stock: variant.stock,
       },
       qty,
@@ -74,15 +82,8 @@ export default function ProductDetail() {
       </Link>
 
       <div className="grid gap-8 md:grid-cols-2 lg:gap-12">
-        <div className="aspect-4/5 overflow-hidden rounded-2xl bg-gray-100">
-          {p.image_url && (
-            <img
-              src={p.image_url}
-              alt={p.name}
-              className="h-full w-full object-cover"
-            />
-          )}
-        </div>
+        {/* key: start from the first photo when another product opens */}
+        <ProductGallery key={p.id} photos={photos} name={p.name} />
 
         <div className="space-y-6">
           <div>

@@ -7,6 +7,7 @@ import { useFetch } from "../../lib/useFetch";
 import { useAuth } from "../../context/AuthContext";
 import { downloadFile, errorMessage } from "../../lib/api";
 import { money, num } from "../../lib/format";
+import { cld } from "../../lib/cloudinary";
 import {
   Button,
   Card,
@@ -70,7 +71,7 @@ export default function Products() {
                     >
                       {p.image_url ? (
                         <img
-                          src={p.image_url}
+                          src={cld(p.image_url, { width: 120 })}
                           alt=""
                           className="h-12 w-10 rounded object-cover"
                         />

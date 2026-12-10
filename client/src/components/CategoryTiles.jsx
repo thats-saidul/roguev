@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight } from "lucide-react";
 import Carousel, { CarouselItem } from "./Carousel";
+import { cld, cldSrcSet } from "../lib/cloudinary";
 
 // One tile per category, using the newest product image of that category
 function buildTiles(products) {
@@ -35,7 +36,9 @@ export default function CategoryTiles({ products }) {
             >
               {tile.image && (
                 <img
-                  src={tile.image}
+                  src={cld(tile.image, { width: 600 })}
+                  srcSet={cldSrcSet(tile.image, [300, 450, 600, 900])}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
                   alt={tile.name}
                   loading="lazy"
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"

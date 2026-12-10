@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { NEW_PRODUCT_DAYS } from "../lib/config";
 import { isNewProduct, money } from "../lib/format";
+import { cld, cldSrcSet } from "../lib/cloudinary";
 
 // Simple card: tall photo, small grey name, price below
 export default function ProductCard({ product }) {
@@ -15,7 +16,9 @@ export default function ProductCard({ product }) {
       <div className="relative aspect-4/5 overflow-hidden bg-gray-100">
         {product.image_url && (
           <img
-            src={product.image_url}
+            src={cld(product.image_url, { width: 600 })}
+            srcSet={cldSrcSet(product.image_url, [300, 450, 600, 900])}
+            sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
             alt={product.name}
             loading="lazy"
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"

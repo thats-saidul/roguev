@@ -5,6 +5,7 @@ import { Minus, Plus, Trash2 } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import { money, num } from "../../lib/format";
 import { Button, Card, Empty } from "../../components/ui";
+import { cld } from "../../lib/cloudinary";
 
 export default function Cart() {
   const { t } = useTranslation();
@@ -31,7 +32,7 @@ export default function Cart() {
           <Card key={i.variantId} className="flex gap-4">
             {i.imageUrl ? (
               <img
-                src={i.imageUrl}
+                src={cld(i.imageUrl, { width: 200 })}
                 alt={i.name}
                 className="h-28 w-22 shrink-0 rounded-lg bg-gray-100 object-cover"
               />
