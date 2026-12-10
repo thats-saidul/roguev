@@ -8,7 +8,6 @@ import { useAuth } from "../../context/AuthContext";
 import { errorMessage, fieldErrors } from "../../lib/api";
 import { isValidPhone, normalizePhone } from "../../lib/format";
 import { isPasswordValid, isValidEmail } from "../../lib/password";
-import { DEMO_ADMIN, DEMO_STAFF, SHOW_DEMO } from "../../lib/config";
 import {
   PasswordInput,
   PasswordStrength,
@@ -22,16 +21,6 @@ import {
   useCountdown,
 } from "../../components/auth/authUi";
 import FieldError from "../../components/auth/FieldError";
-
-const DEMO_ACCOUNTS = [
-  {
-    labelKey: "auth.demoCustomer",
-    email: "customer@roguev.com",
-    password: "Customer@123",
-  },
-  { labelKey: "auth.demoStaff", ...DEMO_STAFF },
-  { labelKey: "auth.demoAdmin", ...DEMO_ADMIN },
-].filter((d) => d.email && d.password);
 
 // After login: customers go back to where they were (e.g. checkout), staff and admin to the panel
 function useAfterLogin() {
@@ -152,35 +141,6 @@ function LoginForm() {
           {t("auth.forgot")}
         </button>
       </p>
-
-      {SHOW_DEMO && DEMO_ACCOUNTS.length > 0 && (
-        <div className="mt-8 space-y-2 rounded border border-dashed border-gray-300 bg-gray-50 p-4 text-sm">
-          <p className="font-semibold">{t("auth.demoTitle")}</p>
-          {DEMO_ACCOUNTS.map((d) => (
-            <div
-              key={d.email}
-              className="flex items-center justify-between gap-2"
-            >
-              <span className="min-w-0 break-all">
-                <b>{t(d.labelKey)}:</b> {d.email} / {d.password}
-              </span>
-              <button
-                type="button"
-                onClick={() =>
-                  setForm({
-                    ...form,
-                    identifier: d.email,
-                    password: d.password,
-                  })
-                }
-                className="shrink-0 font-semibold text-accent hover:underline"
-              >
-                {t("auth.useThis")}
-              </button>
-            </div>
-          ))}
-        </div>
-      )}
 
       {forgotOpen && (
         <ForgotPasswordModal

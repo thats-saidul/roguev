@@ -1,6 +1,10 @@
 @baseUrl = http://localhost:4000/api
 
-### Health check
+# Id of the test employee (staff1@example.com).
+# Run "Employee list" (STEP 14 section) and put the "id" of staff1@example.com here.
+@employeeId = 7
+
+### Health check (expect {"status":"ok"} - if "connection was rejected", start the server first)
 GET {{baseUrl}}/health
 
 ### Test 1: Admin login (saves token for later requests)
@@ -76,7 +80,7 @@ Authorization: Bearer {{adminLogin.response.body.token}}
 GET {{baseUrl}}/admin/products/1
 Authorization: Bearer {{adminLogin.response.body.token}}
 
-### Admin: create product with variants (expect 201)
+### Admin: create product with variants (expect 201) - photos are added separately (Step 15)
 # @name createProduct
 POST {{baseUrl}}/admin/products
 Authorization: Bearer {{adminLogin.response.body.token}}
@@ -87,7 +91,6 @@ Content-Type: application/json
   "category": "Jacket",
   "basePrice": 2450,
   "description": "Heavy denim, oversized fit.",
-  "imageUrl": "https://placehold.co/600x750/111111/FFFFFF?text=Denim+Jacket",
   "variants": [
     { "size": "M", "color": "Blue", "stock": 6 },
     { "size": "L", "color": "Blue", "stock": 4, "price": 2550 }
@@ -104,7 +107,6 @@ Content-Type: application/json
   "category": "Jacket",
   "basePrice": 2390,
   "description": "Heavy denim, oversized fit. Now on sale.",
-  "imageUrl": "https://placehold.co/600x750/111111/FFFFFF?text=Denim+Jacket",
   "isActive": true
 }
 
@@ -147,12 +149,12 @@ Authorization: Bearer {{adminLogin.response.body.token}}
 ### Security: admin route without token (expect 401)
 GET {{baseUrl}}/admin/products
 
-### Security: customer login
+### Security: customer login (your own test customer from 14.3)
 # @name customerLogin
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
-{ "identifier": "customer@roguev.com", "password": "Customer@123" }
+{ "identifier": "01855555555", "password": "Test1234" }
 
 ### Security: admin route with customer token (expect 403)
 GET {{baseUrl}}/admin/products
@@ -334,8 +336,8 @@ Content-Type: application/json
 
 {
   "items": [{ "variantId": 9, "quantity": 1 }, { "variantId": 4, "quantity": 2 }],
-  "shippingName": "Demo Customer",
-  "shippingPhone": "01700000000",
+  "shippingName": "Test Customer",
+  "shippingPhone": "01855555555",
   "shippingAddress": "House 1, Road 2, Dhanmondi, Dhaka",
   "deliveryZone": "inside_dhaka",
   "note": "Please call before delivery"
@@ -416,19 +418,20 @@ GET {{baseUrl}}/admin/export/orders.csv
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
-{ "identifier": "01700000000", "password": "Customer@123" }
+{ "identifier": "01855555555", "password": "Test1234" }
 
-### 14.2 Register step 1 - sends a code (look at the server terminal), expect 202
+### 14.2 Register step 1 - sends a code, expect 202
+### Use a NEW phone and email each time (an already registered phone gives 409)
 POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
-{ "phone": "01855555555", "email": "step14b@example.com", "password": "Test1234" }
+{ "phone": "01877777777", "email": "step14c@example.com", "password": "Test1234" }
 
-### 14.3 Register step 2 - put the 6-digit code from the terminal here, expect 201
+### 14.3 Register step 2 - same phone as 14.2, code from the 14.2 response ("devCode"), expect 201
 POST {{baseUrl}}/auth/register/verify
 Content-Type: application/json
 
-{ "phone": "01855555555", "code": "110980" }
+{ "phone": "01877777777", "code": "000000" }
 
 ### 14.4 Weak password (expect 400)
 POST {{baseUrl}}/auth/register
@@ -436,15 +439,18 @@ Content-Type: application/json
 
 { "phone": "01833333333", "email": "weak@example.com", "password": "abcdefgh" }
 
-### 14.5 Admin: create an employee (expect 201)
-# @name createEmployee
+### 14.5 Admin: create an employee (expect 201; 409 if staff1@example.com already exists - that is fine)
 POST {{baseUrl}}/admin/employees
 Authorization: Bearer {{adminLogin.response.body.token}}
 Content-Type: application/json
 
 { "name": "Test Employee", "email": "staff1@example.com", "password": "Staff1234" }
 
-### 14.6 Employee login (expect 200)
+### Employee list - find the "id" of staff1@example.com and put it in @employeeId at the top of this file
+GET {{baseUrl}}/admin/employees
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### 14.6 Employee login (expect 200; 403 if access is off - run 14.12 first)
 # @name staffLogin
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
@@ -463,25 +469,29 @@ Authorization: Bearer {{staffLogin.response.body.token}}
 GET {{baseUrl}}/admin/employees
 Authorization: Bearer {{staffLogin.response.body.token}}
 
-### 14.10 Admin: turn off the employee's access (expect 200)
-PATCH {{baseUrl}}/admin/employees/{{createEmployee.response.body.employee.id}}
+### 14.10 Admin: turn OFF the employee's access (expect 200, "is_active": 0)
+PATCH {{baseUrl}}/admin/employees/{{employeeId}}
 Authorization: Bearer {{adminLogin.response.body.token}}
 Content-Type: application/json
 
 { "isActive": false }
 
-### 14.11 Employee token after access is off (expect 401)
+### 14.11 Old employee token after access is off (expect 401)
 GET {{baseUrl}}/admin/work-summary
 Authorization: Bearer {{staffLogin.response.body.token}}
 
+### 14.12 Admin: turn the employee's access back ON (expect 200, "is_active": 1)
+PATCH {{baseUrl}}/admin/employees/{{employeeId}}
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
 
-
+{ "isActive": true }
 
 
 ### ================= STEP 15: PRODUCT PHOTOS =================
-### Run "Test 1: Admin login" first
+### Run first: "Test 1: Admin login", "Public: product list", "Security: customer login", "14.6 Employee login"
 
-### 15.1 Upload permission (expect 200 with cloudName, signature, timestamp)
+### 15.1 Admin: upload permission (expect 200 with cloudName, signature, timestamp)
 POST {{baseUrl}}/admin/uploads/signature
 Authorization: Bearer {{adminLogin.response.body.token}}
 
@@ -502,3 +512,7 @@ Content-Type: application/json
 ### 15.5 Customer cannot get upload permission (expect 403)
 POST {{baseUrl}}/admin/uploads/signature
 Authorization: Bearer {{customerLogin.response.body.token}}
+
+### 15.6 Employee can also get upload permission (expect 200)
+POST {{baseUrl}}/admin/uploads/signature
+Authorization: Bearer {{staffLogin.response.body.token}}

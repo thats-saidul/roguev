@@ -3,6 +3,7 @@ import "dotenv/config";
 import bcrypt from "bcryptjs";
 import { pool } from "../src/config/db.js";
 
+// Sample products, created only when the shop has no products yet (first setup)
 const DEMO_PRODUCTS = [
   {
     name: "Rogue Oversized Tee",
@@ -52,22 +53,6 @@ function checkEnvPassword(value, name) {
   }
 }
 
-// Creates or updates a demo account (local testing and the portfolio demo)
-async function upsertDemoUser({ name, email, phone, password, role }) {
-  const hash = await bcrypt.hash(password, 10);
-  await pool.query(
-    `INSERT INTO users (name, email, phone, password_hash, role, phone_verified_at)
-     VALUES (?, ?, ?, ?, ?, ?)
-     ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash), role = VALUES(role),
-       is_active = 1, phone_verified_at = VALUES(phone_verified_at)`,
-    [name, email, phone, hash, role, phone ? new Date() : null],
-  );
-  const [[user]] = await pool.query("SELECT id FROM users WHERE email = ?", [
-    email,
-  ]);
-  return user.id;
-}
-
 // There is only ONE admin. It is created here only if none exists yet.
 // To change the admin email or password later: the admin's "My account" page,
 // or "npm run admin:reset" if the password is forgotten.
@@ -102,32 +87,6 @@ async function ensureAdmin() {
 async function main() {
   const adminId = await ensureAdmin();
 
-  const customerUserId = await upsertDemoUser({
-    name: "Demo Customer",
-    email: "customer@roguev.com",
-    phone: "01700000000",
-    password: "Customer@123",
-    role: "customer",
-  });
-  await pool.query(
-    `INSERT INTO customers (user_id, name, phone, address)
-     VALUES (?, 'Demo Customer', '01700000000', 'House 1, Road 2, Dhanmondi, Dhaka')
-     ON DUPLICATE KEY UPDATE user_id = VALUES(user_id)`,
-    [customerUserId],
-  );
-  console.log("Demo customer ready: customer@roguev.com / Customer@123");
-
-  // Demo employee: only when SEED_DEMO_STAFF=true (keep it off for a real shop)
-  if (process.env.SEED_DEMO_STAFF === "true") {
-    await upsertDemoUser({
-      name: "Demo Employee",
-      email: "employee@roguev.com",
-      phone: null,
-      password: "Employee@123",
-      role: "staff",
-    });
-    console.log("Demo employee ready: employee@roguev.com / Employee@123");
-  }
   const [[{ count }]] = await pool.query(
     "SELECT COUNT(*) AS count FROM products",
   );
