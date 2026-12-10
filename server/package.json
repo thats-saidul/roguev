@@ -18,7 +18,8 @@
     "db:status:cloud": "node --env-file=.env.cloud scripts/migrate.js --status",
     "db:backup:cloud": "node --env-file=.env.cloud scripts/backup.js",
     "admin:reset": "node scripts/reset-admin.js",
-    "admin:reset:cloud": "node --env-file=.env.cloud scripts/reset-admin.js"
+    "admin:reset:cloud": "node --env-file=.env.cloud scripts/reset-admin.js",
+    "cloudinary:check": "node scripts/check-cloudinary.js"
   },
   "engines": {
     "node": ">=20"

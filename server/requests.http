@@ -428,7 +428,7 @@ Content-Type: application/json
 POST {{baseUrl}}/auth/register/verify
 Content-Type: application/json
 
-{ "phone": "01822222222", "code": "000000" }
+{ "phone": "01855555555", "code": "110980" }
 
 ### 14.4 Weak password (expect 400)
 POST {{baseUrl}}/auth/register
@@ -473,3 +473,32 @@ Content-Type: application/json
 ### 14.11 Employee token after access is off (expect 401)
 GET {{baseUrl}}/admin/work-summary
 Authorization: Bearer {{staffLogin.response.body.token}}
+
+
+
+
+
+### ================= STEP 15: PRODUCT PHOTOS =================
+### Run "Test 1: Admin login" first
+
+### 15.1 Upload permission (expect 200 with cloudName, signature, timestamp)
+POST {{baseUrl}}/admin/uploads/signature
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### 15.2 Product 1 with its photos (look for "images" at the end)
+GET {{baseUrl}}/admin/products/1
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### 15.3 Store: product page data also has "images"
+GET {{baseUrl}}/products/{{productList.response.body.$.products[0].slug}}
+
+### 15.4 Fake photo from another site (expect 400)
+POST {{baseUrl}}/admin/products/1/images
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "publicId": "someone/else", "url": "https://example.com/photo.jpg" }
+
+### 15.5 Customer cannot get upload permission (expect 403)
+POST {{baseUrl}}/admin/uploads/signature
+Authorization: Bearer {{customerLogin.response.body.token}}

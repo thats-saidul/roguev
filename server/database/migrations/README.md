@@ -32,3 +32,4 @@ npm run db:seed      # admin + demo data
 ## Applied files
 
 - `001_auth_roles.sql` - one account per phone, employee access on/off, phone verification, one-time codes
+- `002_product_images.sql` - several photos per product (Cloudinary), cover photo kept in products.image_url

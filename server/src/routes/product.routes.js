@@ -71,7 +71,12 @@ router.get("/:slug", async (req, res) => {
      ORDER BY id`,
     [product.base_price, product.id],
   );
-  res.json({ product: { ...product, variants } });
+  // All photos in order; the first one is the cover
+  const [images] = await pool.query(
+    "SELECT id, url, width, height FROM product_images WHERE product_id = ? ORDER BY sort_order, id",
+    [product.id],
+  );
+  res.json({ product: { ...product, variants, images } });
 });
 
 export default router;

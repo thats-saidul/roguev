@@ -135,17 +135,24 @@ export const productSchema = z.object({
     .optional()
     .default(""),
   basePrice: z.coerce.number().positive("Price must be more than 0"),
-  imageUrl: z
-    .string()
-    .trim()
-    .url("Enter a valid image URL")
-    .optional()
-    .or(z.literal("")),
+
   isActive: z.boolean().optional().default(true),
   variants: z.array(variantSchema).optional().default([]),
 });
 
 export const productUpdateSchema = productSchema.omit({ variants: true });
+
+// ---------- Product photos ----------
+export const imageSchema = z.object({
+  publicId: z.string().trim().min(1, "Photo id is missing").max(255),
+  url: z.string().trim().url("Photo link is not valid").max(500),
+  width: z.coerce.number().int().positive().optional(),
+  height: z.coerce.number().int().positive().optional(),
+});
+
+export const imageOrderSchema = z.object({
+  ids: z.array(z.coerce.number().int().positive()).min(1).max(50),
+});
 
 export const stockAdjustSchema = z.object({
   change: z.coerce

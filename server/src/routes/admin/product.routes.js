@@ -4,6 +4,7 @@ import { pool, withTransaction } from "../../config/db.js";
 import { validate } from "../../middleware/validate.js";
 import { HttpError } from "../../utils/httpError.js";
 import { slugify } from "../../utils/helpers.js";
+import { listImages } from "./image.routes.js";
 import {
   productSchema,
   productUpdateSchema,
@@ -68,7 +69,8 @@ router.get("/products/:id", async (req, res) => {
     "SELECT * FROM product_variants WHERE product_id = ? ORDER BY id",
     [product.id],
   );
-  res.json({ product: { ...product, variants } });
+  const images = await listImages(pool, product.id);
+  res.json({ product: { ...product, variants, images } });
 });
 
 // POST /api/admin/products
@@ -77,8 +79,8 @@ router.post("/products", validate(productSchema), async (req, res) => {
   const product = await withTransaction(async (conn) => {
     const slug = `${slugify(b.name)}-${Date.now().toString(36)}`;
     const [r] = await conn.query(
-      `INSERT INTO products (name, slug, description, category, department, base_price, image_url, is_active)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO products (name, slug, description, category, department, base_price, is_active)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [
         b.name,
         slug,
@@ -86,7 +88,6 @@ router.post("/products", validate(productSchema), async (req, res) => {
         b.category,
         b.department,
         b.basePrice,
-        b.imageUrl || null,
         b.isActive ? 1 : 0,
       ],
     );
@@ -102,7 +103,7 @@ router.put("/products/:id", validate(productUpdateSchema), async (req, res) => {
   const b = req.body;
   const [r] = await pool.query(
     `UPDATE products
-     SET name = ?, description = ?, category = ?, department = ?, base_price = ?, image_url = ?, is_active = ?
+          SET name = ?, description = ?, category = ?, department = ?, base_price = ?, is_active = ?
      WHERE id = ?`,
     [
       b.name,
@@ -110,7 +111,6 @@ router.put("/products/:id", validate(productUpdateSchema), async (req, res) => {
       b.category,
       b.department,
       b.basePrice,
-      b.imageUrl || null,
       b.isActive ? 1 : 0,
       req.params.id,
     ],
